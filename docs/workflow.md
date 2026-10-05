@@ -1,3 +1,5 @@
+![Intenthera — From intent to outcome, without losing the thread.](../assets/banner.svg)
+
 # Intenthera
 
 From intent to outcome, without losing the thread.
@@ -9,6 +11,10 @@ A shared system for Codex and Claude Code that keeps decisions, plans, implement
 ## How to follow these maps
 
 Map 1 is the whole journey. Maps 2–6 open up its numbered stages. The same stage numbers, names and handover points appear everywhere. Follow **Continue** below each diagram; **Back to overview** returns to your position in the whole journey. Side routes identify exactly where they return. Every diagram has a text explanation, so understanding does not depend on colour or rendering.
+
+**Your route:** Map 1 overview → Map 2 understand → Map 3 plan → Map 4 build → Map 5 review → Map 6 hand over and publish. Already-approved work can enter at its relevant map.
+
+Navy boxes are numbered stages, teal boxes are actions, and amber diamonds or boxes are decisions and holds. Meaning remains in the labels and shapes, not colour alone. For a detailed chart on a smaller screen, open its expanded view and zoom in; close it to return to the same map.
 
 Skill names always begin with `/`. These names identify workflow instructions, not shell commands. The assistant selects eligible instructions from your request and project rules; explicit-only skills retain their restrictions. You still decide unresolved requirements and grant consequential permissions. Not every task uses every stage or every skill.
 
@@ -31,6 +37,12 @@ flowchart TD
   S0 -->|"Diagnosis only"| DIAG["Investigate with /debugging; do not repair"]
   DIAG --> S5
   S2 -->|"Planning only"| S5
+
+  classDef default fill:#EAF5F1,stroke:#467A72,color:#173D38,stroke-width:1.5px;
+  classDef stage fill:#142B3B,stroke:#142B3B,color:#F7F3E8,stroke-width:2px;
+  classDef decision fill:#FFF1D6,stroke:#A57420,color:#573A0E,stroke-width:1.5px;
+  classDef hold fill:#FFF1D6,stroke:#A57420,color:#573A0E,stroke-width:2px,stroke-dasharray:5 3;
+  class S0,S1,S2,S3,S4,S5,S6 stage;
 ```
 
 In words: read the project rules first. Settle what matters, agree a plan, and build only when authorised. Check and independently review the work, repair findings within scope, then preserve a truthful handover. Publishing has its own permission and readiness checks. Diagnosis, review and planning requests do not silently turn into building requests. An adequate approved plan need not be repeated.
@@ -59,6 +71,13 @@ flowchart TD
   RESEARCH --> READY
   PROTOTYPE --> READY
   READY --> S2["2 · Agree the plan — Map 3"]
+
+  classDef default fill:#EAF5F1,stroke:#467A72,color:#173D38,stroke-width:1.5px;
+  classDef stage fill:#142B3B,stroke:#142B3B,color:#F7F3E8,stroke-width:2px;
+  classDef decision fill:#FFF1D6,stroke:#A57420,color:#573A0E,stroke-width:1.5px;
+  classDef hold fill:#FFF1D6,stroke:#A57420,color:#573A0E,stroke-width:2px,stroke-dasharray:5 3;
+  class S0,S1,S2 stage;
+  class GAP decision;
 ```
 
 In words: ask only what could change the decision. Explore alternatives only when the approach is unsettled. Research and prototypes address evidence gaps within their actual authority. Missing required evidence remains visible; it is not replaced by confident guessing. A straightforward task needs none of these extra branches if its requirements are already clear.
@@ -89,6 +108,13 @@ flowchart TD
   RECORD --> BUILD{"Is building authorised?"}
   BUILD -->|"Yes"| S3["3 · Build and test — Map 4"]
   BUILD -->|"No: planning-only handover"| S5["5 · Record and hand over — Map 6"]
+
+  classDef default fill:#EAF5F1,stroke:#467A72,color:#173D38,stroke-width:1.5px;
+  classDef stage fill:#142B3B,stroke:#142B3B,color:#F7F3E8,stroke-width:2px;
+  classDef decision fill:#FFF1D6,stroke:#A57420,color:#573A0E,stroke-width:1.5px;
+  classDef hold fill:#FFF1D6,stroke:#A57420,color:#573A0E,stroke-width:2px,stroke-dasharray:5 3;
+  class S1,S2,S3,S5 stage;
+  class BUILD,DEPTH decision;
 ```
 
 In words: reuse a sound plan rather than reopen its interview. Full `/co-plan` has four phases and three separately attributable roles; changed candidates require fresh review. Agreement does not itself authorise building. `/write-spec` records accepted requirements; `/plan-tickets` sequences accepted work. These are not compulsory new documents when adequate sources already exist. For a large effort with unresolved decisions, `/map-decisions` can maintain a decision map when explicitly requested; it is not another deliverable pipeline.
@@ -114,6 +140,12 @@ flowchart TD
   DIAG -->|"Authorised correction"| SLICE
   CHECK -->|"Required task checks complete"| HANDOVER["Exact candidate, original baseline and check evidence"]
   HANDOVER --> S4["4 · Independently review — Map 5"]
+
+  classDef default fill:#EAF5F1,stroke:#467A72,color:#173D38,stroke-width:1.5px;
+  classDef stage fill:#142B3B,stroke:#142B3B,color:#F7F3E8,stroke-width:2px;
+  classDef decision fill:#FFF1D6,stroke:#A57420,color:#573A0E,stroke-width:1.5px;
+  classDef hold fill:#FFF1D6,stroke:#A57420,color:#573A0E,stroke-width:2px,stroke-dasharray:5 3;
+  class S2,S3,S4 stage;
 ```
 
 In words: work in useful pieces, using test-first development where appropriate. An unrelated setup error is not proof that the intended behaviour failed. Unexpected failures need diagnosis, not random edits. Tests derive expected results from requirements or independent evidence—not from the code being tested. Complete the receiving project's final checks before the review handover. Documentation changes use relevant documentation checks rather than an unrelated product test suite. Cleanup is outside the test-first red/green loop; see Map 5.
@@ -143,6 +175,14 @@ flowchart TD
   CLEAN --> BACK
   RESULTS -->|"Required evidence unavailable"| HOLD["Hold the affected readiness claim; record the gap"]
   RESULTS -->|"Required checks and reviews clear"| S5["5 · Record and hand over — Map 6"]
+
+  classDef default fill:#EAF5F1,stroke:#467A72,color:#173D38,stroke-width:1.5px;
+  classDef stage fill:#142B3B,stroke:#142B3B,color:#F7F3E8,stroke-width:2px;
+  classDef decision fill:#FFF1D6,stroke:#A57420,color:#573A0E,stroke-width:1.5px;
+  classDef hold fill:#FFF1D6,stroke:#A57420,color:#573A0E,stroke-width:2px,stroke-dasharray:5 3;
+  class S3,S4,S5 stage;
+  class DEEP decision;
+  class HOLD hold;
 ```
 
 In words: A assesses standards and practical quality; B checks the agreed requirements. Deeper quality verification stays with A, not an automatic third reviewer. A quality pass does not erase a failed Spec check or missing critical evidence. Missing requirements mean Spec is not assessed, not that the reviewer can invent them. Reviewers recommend; they do not gain repair authority. An authorised refactor changes the candidate, so affected checks and independent review must be refreshed.
@@ -169,6 +209,14 @@ flowchart TD
   RELEASE -->|"Yes"| S6["6 · Publish and verify"]
   S6 --> READBACK["Verify the actual published result and relevant behaviour"]
   READBACK --> FINAL["Record publication, limits and separate owner acceptance"]
+
+  classDef default fill:#EAF5F1,stroke:#467A72,color:#173D38,stroke-width:1.5px;
+  classDef stage fill:#142B3B,stroke:#142B3B,color:#F7F3E8,stroke-width:2px;
+  classDef decision fill:#FFF1D6,stroke:#A57420,color:#573A0E,stroke-width:1.5px;
+  classDef hold fill:#FFF1D6,stroke:#A57420,color:#573A0E,stroke-width:2px,stroke-dasharray:5 3;
+  class S5,S6 stage;
+  class MASTER,RELEASE decision;
+  class STOP hold;
 ```
 
 In words: preserve what actually happened and what remains. Before closing applicable planning issues, copy the relevant original questions, answers and final decisions word for word into the master, with a coverage and context check. Summaries are indexes, not substitutes. Preserve private originals in their approved location rather than copying them into public documentation. Publish only with both authority and readiness; then check the actual remote result. Publishing does not prove successful installation, deployment or owner acceptance.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Presentation polish — 5 October 2026
+
+- Added an original navy, ivory, teal and amber banner.
+- Styled all seven diagrams consistently without changing their workflow paths.
+- Added orientation, colour-independent reading and small-screen zoom guidance.
+
 ## Documentation development preview — 5 October 2026
 
 - Introduced Intenthera and its purpose.
