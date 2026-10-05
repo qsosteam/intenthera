@@ -1,59 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1506" viewBox="0 0 640 1506" role="img" aria-labelledby="title desc"><title id="title">One clear path</title><desc id="desc">The normal build route. Other requests enter only the stages they need. Start at 0. Approved work can enter later. Planning, diagnosis and review do not grant build or publication permission.</desc><rect width="640" height="1506" rx="20" fill="#FAF8F2"/><text x="28" y="42" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#216C61">INTENTHERA / WORKFLOW GUIDE</text>
-<text x="28" y="87" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#182D39">One clear path</text>
-<text x="28" y="128" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#53666E">The normal build route. Other requests enter</text>
-<text x="28" y="157" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#53666E">only the stages they need.</text>
-<g id="s0" data-card="row"><rect x="24" y="206" width="592" height="107" rx="16" fill="#FFFFFF" stroke="#D5E2DB"/>
-<circle cx="59" cy="242" r="19" fill="#216C61"/>
-<text text-anchor="middle" x="59" y="249" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">0</text>
-<text x="94" y="251" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Choose the route</text>
-<text x="44" y="290" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Read project rules and the current request.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="600" viewBox="0 0 520 600" role="img" aria-labelledby="title desc">
+<title id="title">The normal build route: stages 0–6</title>
+<desc id="desc">Read rules and select the task route. Understand, plan, build and test, independently review, record and hand over, then publish and verify only with separate permission and readiness. Other requests use only their relevant stages. Authorised fixes return from review to build, then fresh review. Detailed rules and optional skills are in the guided tour.</desc>
+<rect width="520" height="600" rx="18" fill="#FAF8F2"/>
+<text x="24" y="42" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#182D39">The workflow at a glance</text>
+<text x="24" y="69" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#53666E">The normal build route · stages 0–6</text>
+<g id="s0"><rect x="24" y="90" width="472" height="50" rx="11" fill="#FFFFFF" stroke="#D5E2DB"/>
+<circle cx="52" cy="115" r="15" fill="#216C61"/>
+<text text-anchor="middle" x="52" y="121" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">0</text>
+<text x="82" y="123" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#182D39">Choose the route</text>
 </g>
-<path d="M320 321v24m-6-6 6 6 6-6" fill="none" stroke="#216C61" stroke-width="2.5"/>
-<g id="s1" data-card="row"><rect x="24" y="357" width="592" height="107" rx="16" fill="#FFFFFF" stroke="#D5E2DB"/>
-<circle cx="59" cy="393" r="19" fill="#216C61"/>
-<text text-anchor="middle" x="59" y="400" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">1</text>
-<text x="94" y="402" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Understand</text>
-<text x="44" y="441" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Settle only the gaps that matter.</text>
+<path d="M260 143v9m-4-4 4 4 4-4" fill="none" stroke="#216C61" stroke-width="2"/>
+<g id="s1"><rect x="24" y="154" width="472" height="50" rx="11" fill="#FFFFFF" stroke="#D5E2DB"/>
+<circle cx="52" cy="179" r="15" fill="#216C61"/>
+<text text-anchor="middle" x="52" y="185" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">1</text>
+<text x="82" y="187" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#182D39">Understand</text>
 </g>
-<path d="M320 472v24m-6-6 6 6 6-6" fill="none" stroke="#216C61" stroke-width="2.5"/>
-<g id="s2" data-card="row"><rect x="24" y="508" width="592" height="138" rx="16" fill="#FFFFFF" stroke="#D5E2DB"/>
-<circle cx="59" cy="544" r="19" fill="#216C61"/>
-<text text-anchor="middle" x="59" y="551" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">2</text>
-<text x="94" y="553" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Plan</text>
-<text x="44" y="592" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Agree the approach and acceptance checks.</text>
-<text x="44" y="623" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Build only when authorised.</text>
+<path d="M260 207v9m-4-4 4 4 4-4" fill="none" stroke="#216C61" stroke-width="2"/>
+<g id="s2"><rect x="24" y="218" width="472" height="50" rx="11" fill="#FFFFFF" stroke="#D5E2DB"/>
+<circle cx="52" cy="243" r="15" fill="#216C61"/>
+<text text-anchor="middle" x="52" y="249" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">2</text>
+<text x="82" y="251" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#182D39">Plan</text>
 </g>
-<path d="M320 654v24m-6-6 6 6 6-6" fill="none" stroke="#216C61" stroke-width="2.5"/>
-<g id="s3" data-card="row"><rect x="24" y="690" width="592" height="107" rx="16" fill="#FFFFFF" stroke="#D5E2DB"/>
-<circle cx="59" cy="726" r="19" fill="#216C61"/>
-<text text-anchor="middle" x="59" y="733" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">3</text>
-<text x="94" y="735" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Build and test</text>
-<text x="44" y="774" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Make one useful piece. Check it. Repeat.</text>
+<path d="M260 271v9m-4-4 4 4 4-4" fill="none" stroke="#216C61" stroke-width="2"/>
+<g id="s3"><rect x="24" y="282" width="472" height="50" rx="11" fill="#FFFFFF" stroke="#D5E2DB"/>
+<circle cx="52" cy="307" r="15" fill="#216C61"/>
+<text text-anchor="middle" x="52" y="313" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">3</text>
+<text x="82" y="315" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#182D39">Build and test</text>
 </g>
-<path d="M320 805v24m-6-6 6 6 6-6" fill="none" stroke="#216C61" stroke-width="2.5"/>
-<g id="s4" data-card="row"><rect x="24" y="841" width="592" height="138" rx="16" fill="#FFFFFF" stroke="#D5E2DB"/>
-<circle cx="59" cy="877" r="19" fill="#216C61"/>
-<text text-anchor="middle" x="59" y="884" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">4</text>
-<text x="94" y="886" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Review independently</text>
-<text x="44" y="925" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">A: standards + quality. B: requirements.</text>
-<text x="44" y="956" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Authorised fixes return to 3, then 4.</text>
+<path d="M260 335v9m-4-4 4 4 4-4" fill="none" stroke="#216C61" stroke-width="2"/>
+<g id="s4"><rect x="24" y="346" width="472" height="50" rx="11" fill="#FFFFFF" stroke="#D5E2DB"/>
+<circle cx="52" cy="371" r="15" fill="#216C61"/>
+<text text-anchor="middle" x="52" y="377" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">4</text>
+<text x="82" y="379" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#182D39">Review independently</text>
 </g>
-<path d="M320 987v24m-6-6 6 6 6-6" fill="none" stroke="#216C61" stroke-width="2.5"/>
-<g id="s5" data-card="row"><rect x="24" y="1023" width="592" height="138" rx="16" fill="#FFFFFF" stroke="#D5E2DB"/>
-<circle cx="59" cy="1059" r="19" fill="#216C61"/>
-<text text-anchor="middle" x="59" y="1066" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">5</text>
-<text x="94" y="1068" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Record and hand over</text>
-<text x="44" y="1107" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Keep the result, evidence and remaining</text>
-<text x="44" y="1138" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">gaps.</text>
+<path d="M260 399v9m-4-4 4 4 4-4" fill="none" stroke="#216C61" stroke-width="2"/>
+<g id="s5"><rect x="24" y="410" width="472" height="50" rx="11" fill="#FFFFFF" stroke="#D5E2DB"/>
+<circle cx="52" cy="435" r="15" fill="#216C61"/>
+<text text-anchor="middle" x="52" y="441" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">5</text>
+<text x="82" y="443" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#182D39">Record and hand over</text>
 </g>
-<path d="M320 1169v24m-6-6 6 6 6-6" fill="none" stroke="#216C61" stroke-width="2.5"/>
-<g id="s6" data-card="row"><rect x="24" y="1205" width="592" height="138" rx="16" fill="#FFFFFF" stroke="#D5E2DB"/>
-<circle cx="59" cy="1241" r="19" fill="#216C61"/>
-<text text-anchor="middle" x="59" y="1248" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">6</text>
-<text x="94" y="1250" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Publish and verify</text>
-<text x="44" y="1289" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Separate permission and readiness required.</text>
-<text x="44" y="1320" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Check the actual published result.</text>
+<path d="M260 463v9m-4-4 4 4 4-4" fill="none" stroke="#216C61" stroke-width="2"/>
+<g id="s6"><rect x="24" y="474" width="472" height="50" rx="11" fill="#FFFFFF" stroke="#D5E2DB"/>
+<circle cx="52" cy="499" r="15" fill="#216C61"/>
+<text text-anchor="middle" x="52" y="505" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">6</text>
+<text x="82" y="507" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#182D39">Publish and verify</text>
 </g>
-<text x="28" y="1396" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#216C61">Start at 0. Approved work can enter later.</text>
-<text x="28" y="1425" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#216C61">Planning, diagnosis and review do not grant build</text>
-<text x="28" y="1454" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#216C61">or publication permission.</text></svg>
+<text x="24" y="557" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#216C61">Use only the stages the task needs.</text>
+<text x="24" y="582" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#216C61">Build and publish only when authorised.</text>
+</svg>
