@@ -17,6 +17,8 @@ Ask neutrally about owner preferences. Give a recommendation only when evidence 
 
 ## Work the design tree
 
+When asked to draft questions for another person, read [recipient questionnaire](references/recipient-questionnaire.md). Preserve externally held unanswered decisions and delivery/privacy authority; drafting does not resolve them or authorize sending.
+
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
 Keep new branches tied to decisions that affect the agreed task; explain the practical consequence when relevance is unclear. If rounds keep adding only marginal choices, revisit their relevance rather than manufacture more questions. This is not permission to drop an existing in-scope unanswered branch or impose a fixed question quota.

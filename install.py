@@ -18,7 +18,7 @@ import sys
 import uuid
 
 SOURCE = Path(__file__).resolve().parent
-VERSION = '0.1.0-dev'
+VERSION = '0.1.1-dev'
 SKILLS = frozenset('delivery-workflow clarify-requirements clarify-and-record explore-options focused-research deep-technical-research prototype co-plan write-spec plan-tickets map-decisions domain-modeling module-design assess-architecture implement tdd debugging review-changes handoff writing-for-agents assess-code-quality refactor-for-clarity'.split())
 LIMIT = 8 * 1024 * 1024
 ENTRY = {'codex': 'AGENTS.md', 'claude': 'CLAUDE.md'}

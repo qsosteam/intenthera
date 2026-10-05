@@ -23,6 +23,8 @@ For commissioned commit/history/version work or reviewed-source/release-compatib
 
 ## Route, then follow its owner
 
+For a commissioned whole-spec build, /implement loads [whole-build coordination](../implement/references/whole-spec.md). For incoming report triage or human prerequisites, read [incoming work](references/incoming-work.md). For requested session learning, read [session learning](references/session-learning.md); proposals are not automatic fixes. For change handoffs/PR descriptions, read [change reports](references/change-report.md). When the user needs a clearer explanation, read [plain explanations](references/plain-explanation.md). These are conditional references under the current owner, not new skills or permission to execute other stages.
+
 - **Unclear goal or unsettled approach:** clarify decision-changing gaps; use current adapted clarify-requirements or explore-options only where its own trigger applies. An accepted design is not an invitation to repeat the interview.
 - **Planning:** follow the current planning route. Co-plan/research/prototype applies when commissioned or genuinely needed and permitted, not automatically for every change. A research brief is not experiment authority.
 - **Approved build or fix:** select [local adapted implement](../implement/SKILL.md). For an authorised fix establish the cause and meaningful reproduction through [local debugging](../debugging/SKILL.md), then return evidence to implement's existing invocation; unavailable reproduction stays visible. Implement owns building and its review handoff.

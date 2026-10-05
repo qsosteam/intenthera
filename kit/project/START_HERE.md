@@ -8,6 +8,8 @@ This is a development workflow kit, not approval to work on this project. Begin 
 4. Recover current task state through the receiving project's authoritative checkpoint, approved requirement/spec and exact source/evidence identities. Read [record policy](RECORDS.md) and [current-work guidance](CURRENT.md). Use settled decisions; summaries index originals and do not replace substantive records. Resolve material authority, drift, access and concurrent-writer conflicts before dependent execution.
 5. Read the complete [delivery-workflow router](../skills/delivery-workflow/SKILL.md), then its selected eligible exact shared source and triggered references. It selects by current meaning and authority, not skill-name similarity. Announce the route briefly. Explicit-only workflows require the user's actual invocation; shared guidance can be read without secretly invoking them. If a qualified specialist or receiving-policy prerequisite is unavailable, name the gap rather than install it or claim a pass.
 
+When domain terminology affects the task, use [vocabulary resolution](../skills/domain-modeling/vocabulary.md) to find the receiving project's authoritative glossary/map, including legacy and custom names. Startup does not create, rename or choose conflicting definitions automatically.
+
 The project-local wrappers are discovery aids, not duplicate workflow bodies. All 22 core bodies are under .intenthera/skills. Their relative references, runtime adapters and this startup package move together. A similarly named vendor/global source cannot silently substitute. Validate actual current discovery/source read custody before claiming automatic routing; read-only install.py check is only structural installed-byte evidence.
 
 ## Permissions and boundaries

@@ -31,6 +31,8 @@ This covers the maintained **delivery workflow**, not every installed plugin. Th
 
 ## The guidance rail
 
+The same map now includes conditional whole-build coordination under /implement; recipient questionnaires under /clarify-requirements; and incoming work, session learning and change explanations under /delivery-workflow. They add no new skill boxes or compulsory stages. [Per-skill v1.3 decisions](matt-v1.3.md).
+
 These are references, not extra mandatory skills: security/privacy/source rights/permissions; source checks, frontend, API/shared state and risky assumptions; browser checks, performance, observability and CI/CD; Git, migration and release/recovery; documentation, exact baselines, check evidence and review records. Load only what applies. Specialist security work retains its own commission and gates.
 
 Project rules and the owner’s request control authority. The kit includes separate native Codex and Claude Code instructions. Full production and cross-host qualification remain deferred; see [status](status.md).

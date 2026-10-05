@@ -2,6 +2,8 @@
 
 **Development kit.** Follow the installed app's native instructions. Full production qualification remains deferred. [Status](status.md) · [Full workflow map](complete-workflow.md)
 
+[v1.3 adoption](matt-v1.3.md): whole-build, questionnaire, session-learning and reporting guidance stays inside the existing map and owners.
+
 ## Follow the route
 
 Start at Map 1. Follow **Continue** to the next chapter; **Back to overview** returns to your place. The same stage numbers appear throughout.

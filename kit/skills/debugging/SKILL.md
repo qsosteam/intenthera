@@ -46,3 +46,5 @@ Verify the original real scenario as well as regression and required receiving c
 Clean only attributable agent-owned temporary probes whose current identity/ownership is established; preserve other work, preexisting useful logs and required incident evidence. Retained operational telemetry needs receiving authority and privacy validation. Capture relevant evidence redacted at source; if redaction removes essential causal information, name a protected authorised retrieval prerequisite rather than exposing it in ordinary artifacts.
 
 Conclude in plain language with the cause/status, exact changed candidate if any, observed checks and limits, remaining risk and clearing prerequisites. Commit, install, deploy, restore and monitoring are separately authorised actions, not consequences of diagnosis or a favourable review.
+
+When repeated evidenced workflow friction warrants a learning proposal, point to [session learning](../delivery-workflow/references/session-learning.md). Use it within a requested workflow assessment; diagnosis alone does not authorize shared-rule changes or broader history access.

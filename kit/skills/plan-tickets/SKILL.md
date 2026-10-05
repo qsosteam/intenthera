@@ -74,6 +74,8 @@ Publish approved, ready tickets only within the configured tracker and current w
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
+For later commissioned execution of the whole set, hand over to /implement and its [whole-build coordination](../implement/references/whole-spec.md). Ticket publication is not builder reservation, verified integration or closure authority; this explicit planning invocation does not launch the build.
+
 Do NOT close or modify any parent issue.
 
 <local-ticket-template>

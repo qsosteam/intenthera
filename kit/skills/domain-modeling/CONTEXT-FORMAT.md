@@ -1,4 +1,6 @@
-# CONTEXT.md Format
+# Domain glossary format
+
+Resolve the actual source using [vocabulary resolution](vocabulary.md) before reading or writing terms. This reference retains its legacy filename for existing links; it does not require a receiving file named CONTEXT.md or rename one.
 
 ## Structure
 
@@ -31,18 +33,18 @@ _Avoid_: Client, buyer, account
 
 ## Single vs multi-context repos
 
-**Single context (most repos):** One `CONTEXT.md` at the repo root.
+**Single context (new-project example):** One `GLOSSARY.md` at the repo root. Established legacy/custom sources remain valid.
 
-**Multiple contexts:** A `CONTEXT-MAP.md` at the repo root lists the contexts, where they live, and how they relate to each other:
+**Multiple contexts:** The authoritative `GLOSSARY-MAP.md`, legacy `CONTEXT-MAP.md` or established custom map lists contexts, sources and relationships. A new-project example:
 
 ```md
 # Context Map
 
 ## Contexts
 
-- [Ordering](./src/ordering/CONTEXT.md): receives and tracks customer orders
-- [Billing](./src/billing/CONTEXT.md): generates invoices and processes payments
-- [Fulfillment](./src/fulfillment/CONTEXT.md): manages warehouse picking and shipping
+- [Ordering](./src/ordering/GLOSSARY.md): receives and tracks customer orders
+- [Billing](./src/billing/GLOSSARY.md): generates invoices and processes payments
+- [Fulfillment](./src/fulfillment/GLOSSARY.md): manages warehouse picking and shipping
 
 ## Relationships
 
@@ -51,10 +53,4 @@ _Avoid_: Client, buyer, account
 - **Ordering ↔ Billing**: Shared types for `CustomerId` and `Money`
 ```
 
-The skill infers which structure applies:
-
-- If `CONTEXT-MAP.md` exists, read it to find contexts
-- If only a root `CONTEXT.md` exists, single context
-- If neither exists, create a root `CONTEXT.md` lazily when the first term is resolved
-
-When multiple contexts exist, infer which one the current topic relates to. If unclear, ask.
+Use the resolver's authority and ambiguity rules rather than infer a winner by filename. Follow the selected map to the relevant domain; ask only when its applicability remains unclear. New files are lazy and authorized; existing names are preserved.

@@ -12,7 +12,7 @@ The destination varies per effort, and naming it is the first act of charting: i
 
 ## Plan, don't do
 
-Wayfinder is **planning** by default: each ticket resolves a decision, and the map is done when the way is clear, with nothing left to decide before someone goes and does the thing. The pull to just do the work is usually the signal you've reached the edge of the map and it's time to hand off. An effort can override this in its **Notes**, carrying execution into the map itself, but absent that, produce decisions, not deliverables.
+Wayfinding is planning by default: resolve the map's commissioned decisions and hand over when no in-scope prerequisite remains. Notes can record separately approved execution scope, but cannot grant it. Unanswered or deferred material questions remain visible; an empty tracker query alone does not prove the wider planning section complete.
 
 ## Refer by name
 
@@ -66,9 +66,9 @@ Each ticket is a **child issue** of the map; the tracker's issue id is its ident
 
 Each ticket carries a `wayfinder:<type>` label, one of `research`, `prototype`, `grilling`, `task` (see [Ticket Types](#ticket-types)).
 
-A session **claims** a ticket by assigning it to the dev driving the map, **first**, before any work, so concurrent sessions skip it. That assignee _is_ the claim: an open, unassigned ticket is unclaimed.
+A session reserves a ticket through the receiving tracker's approved coordination convention and current write authority before work. Assignment is a visible claim, not a global lock. Check active ownership, source revisions and shared writes; serialize overlaps. Without tracker-write authority, propose the reservation and hold work needing unresolved ownership.
 
-Blocking uses the tracker's **native** dependency relationship: essential because it renders the frontier _visually_ in the tracker's own UI, so the human sees what's takeable without opening the map. Only a tracker that lacks native blocking falls back to a body convention. A ticket is **unblocked** when every ticket blocking it is closed; the **frontier** is the open, unblocked, unclaimed children, the edge of the known.
+Use supported native blocking relationships, otherwise the receiving convention. Inspect actual prerequisite resolution: closed status alone is not decision evidence. The frontier is open, logically unblocked work without conflicting ownership; eligibility still requires current authority and safe coordination.
 
 The answer isn't part of the body; it's recorded on resolution (see [Work through the map](#work-through-the-map)). Assets created while resolving a ticket are linked from the issue, not pasted in.
 
@@ -79,7 +79,7 @@ Every ticket is either **HITL** (human in the loop, worked _with_ a human who sp
 - **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Resolved by a subagent that loads the installed skill through the active native adapter for "focused-research". Use when knowledge outside the current working directory is required.
 - **Prototype** (HITL): Raise the fidelity of the discussion by making a cheap, rough, concrete artifact to react to (an outline, a rough take, a stub, or UI/logic code) by loading the installed skill through the active native adapter for "prototype". Links the prototype as an asset. Use when "how should it look" or "how should it behave" is the key question.
 - **Grilling** (HITL): Conversation. The default case. Always load the installed skill instructions through the active native adapter for "clarify-requirements" and "domain-modeling".
-- **Task** (HITL or AFK): Manual work that must happen before a _decision_ can be made: nothing to decide, prototype, or research, but the discussion is blocked until it's done. Signing up for a service so its API can be judged, provisioning access, moving data so its shape can be seen. This is the one type that _does_ rather than decides, and it earns its place by unblocking a decision, not by delivering the destination. The agent drives it alone where it can (AFK); otherwise it hands the human a precise checklist (HITL). Resolved when the work is done; the answer records what was done and any resulting facts (credentials location, new URLs, row counts) later tickets depend on.
+- **Task** (HITL or AFK): A prerequisite action before a decision, not delivery of the destination. Execute only within separately established authority and safe data/access boundaries; otherwise provide a human checklist. Record non-sensitive actual results and protected locators, not secret values or invented setup completion. See [incoming-work guidance](../delivery-workflow/references/incoming-work.md).
 
 ## Fog of war
 
@@ -100,7 +100,7 @@ Fog only ever gathers _toward_ the destination. The destination fixes the scope,
 
 Out-of-scope work never graduates (the frontier stops at the destination), so it returns only if the destination is redrawn, and then as a fresh effort, not a resumption.
 
-Ruling something out of scope is a scoping act, not a step on the route. When a ticket that already exists turns out to sit past the destination (mis-scoped in while charting, or exposed by a resolution), **close it** (a closed ticket is unambiguously off the frontier) and leave one line in the **Out of scope** section: the gist plus why it's out of scope, linking the closed ticket. It stays out of **Decisions so far**, which records the route actually walked; a scope boundary isn't a step on it.
+Record a mis-scoped ticket and why in Out of scope, preserving its original and source pointer. Close or change it only with current tracker/status authority and readback; otherwise hand back the proposed disposition. Scope exclusion is not completed delivery or permission to delete history.
 
 ## Invocation
 
@@ -122,9 +122,9 @@ User invokes with a loose idea.
 User invokes with a map (URL or number). A ticket is **optional**: without one, you pick the next decision, not the user.
 
 1. Load the **map**: the low-res view, not every ticket body.
-2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Claim it**: assign it to yourself before any work.
+2. Choose the named ticket, otherwise the first eligible frontier item. Establish its current reservation and safe ownership under the rules above before work.
 3. Resolve it. **Zoom as needed**: fetch the full body of any related or closed ticket on demand; load the installed skill instructions through the active native adapter for whichever skills the `## Notes` block names. If in doubt, load the installed skill instructions through the active native adapter for "clarify-requirements" and "domain-modeling".
-4. Record the resolution: post the answer as a **resolution comment**, **close** the issue, and **append a context pointer** to the map's Decisions-so-far.
-5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
+4. Record the resolved answer with original qualifications and a context pointer within authorized storage. Post/close/update tracker state only with current write/status authority and actual readback. Otherwise hand back the draft; decision resolution and remote closure are separate states.
+5. Propose or create newly specific tickets within tracker authority, with blocking edges and predecessor links. Preserve superseded originals and explain invalidated decisions; update status rather than delete history automatically. Reconcile the current map and unresolved branches before readiness. Out-of-scope tickets receive the qualified disposition above.
 
 The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently.

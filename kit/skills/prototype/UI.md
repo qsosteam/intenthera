@@ -13,7 +13,7 @@ If the question is about logic/state rather than what something looks like, this
 
 ## Two sub-shapes: strongly prefer sub-shape A
 
-A UI prototype is much easier to judge when it's **butting up against the rest of the app**: real header, real sidebar, real data, real density. A throwaway route on its own is a vacuum: every variant looks fine in isolation. Default to sub-shape A whenever there's a plausible existing page to host the variants. Only reach for sub-shape B if the prototype genuinely has no nearby home.
+A UI prototype is easier to judge against the surrounding layout and realistic authorized nonproduction data/density. Prefer an existing page within the approved isolated development boundary; retain its auth and data protections. Use a separate safe prototype surface when that boundary cannot protect the experiment. Real customer data or production exposure is not implied by realistic design.
 
 ### Sub-shape A: adjustment to an existing page (preferred)
 
@@ -87,7 +87,7 @@ Behaviour:
 - Clicking an arrow updates the URL search param (use the framework's router, e.g. `router.replace` on Next, `navigate` on React Router, etc) so the variant is shareable and reload-stable.
 - Keyboard: `←` and `→` arrow keys also cycle. Don't intercept arrow keys when an `<input>`, `<textarea>`, or `[contenteditable]` is focused.
 - Visually distinct from the page (e.g. high-contrast pill, subtle shadow) so it's obviously not part of the design being evaluated.
-- Hidden in production builds: gate on `process.env.NODE_ENV !== 'production'` or an equivalent check, so a stray prototype merge can't ship the bar to users.
+- Keep the switcher and all incomplete variant behavior inactive outside the approved development boundary using the project's actual verified isolation mechanism. A production environment check hiding the bar alone cannot establish route, API or data-effect isolation.
 
 Put the switcher in a single shared component so both sub-shapes can reuse it. Locate it wherever shared UI lives in the project.
 
@@ -97,16 +97,11 @@ Surface the URL (and the `?variant=` keys). The user will flip through whenever 
 
 ### 6. Capture the answer and clean up
 
-Once a variant has won, capture the answer (which variant and why), then capture the prototype the way the [SKILL](SKILL.md) describes. Fold the winner into the real code and move the rest onto the throwaway branch, not into main:
-
-- **Sub-shape A**: fold the winner into the existing page; drop the losing variants and the switcher from main.
-- **Sub-shape B**: promote the winning variant to a real route; drop the throwaway route and the switcher from main.
-
-The full set of variants is the primary source, so it lands on the throwaway branch, not the bin, since variant components and the switcher left in the main branch rot fast and confuse the next reader.
+Capture the chosen design and why, the exercised observations/limits and the complete original variants under [prototype rules](SKILL.md). Hand over to an authorized /implement build to integrate the selected design with proper checks/review. Retain losing variants as private primary evidence; remove development-only routes/switchers from the real result only within actual cleanup authority. Optional Git branch/commit capture requires actual permission. Choosing a variant does not authorize promotion, deletion or publication.
 
 ## Anti-patterns
 
 - **Variants that differ only in colour or copy.** That's a tweak, not a prototype. Real variants disagree about structure.
 - **Sharing too much code between variants.** A shared `<Header>` is fine; a shared `<Layout>` defeats the point. Each variant should be free to throw out the layout.
 - **Wiring variants to real mutations.** Read-only prototypes are fine. If a variant needs to mutate, point it at a stub: the question is "what should this look like", not "does the backend work".
-- **Promoting the prototype directly to production.** The variant code was written under prototype constraints (no tests, minimal error handling). Rewrite it properly when you fold it in.
+- **Promoting a demo as production proof.** Reuse or rewrite the selected design through an authorized build with requirements, failure handling, verification and independent review; prototype observations alone are insufficient.

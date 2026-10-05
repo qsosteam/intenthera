@@ -8,7 +8,7 @@ Plan clearly. Build what was agreed. Check the result. Keep the record.
 
 ## Put it in your project
 
-1. [Download the kit](https://github.com/qsosteam/intenthera/archive/refs/tags/v0.1.0-dev.zip) and unzip it.
+1. [Download the kit](https://github.com/qsosteam/intenthera/archive/refs/tags/v0.1.1-dev.zip) and unzip it.
 2. Open your project in Codex or Claude Code.
 3. Paste this, replacing the folder path:
 
@@ -42,6 +42,6 @@ The assistant should choose eligible skills; you keep control of unresolved deci
 
 This first version has no automatic updater, uninstaller or recovery. No claim that every model follows instructions perfectly, or support for ordinary website chats.
 
-[Status](docs/status.md) · [Credits](docs/credits.md) · [Changelog](CHANGELOG.md)
+[Status](docs/status.md) · [Matt v1.3 adaptations](docs/matt-v1.3.md) · [Credits](docs/credits.md) · [Changelog](CHANGELOG.md)
 
 Found a confusing route? Open an issue with the map and box name. Keep private files and credentials out.

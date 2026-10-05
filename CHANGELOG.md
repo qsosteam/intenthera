@@ -1,5 +1,13 @@
 # Changelog
 
+## Version 0.1.1-dev — 5 October 2026
+
+- Evaluated all 37 v1.3.1 skills and the removed merge-conflict skill individually.
+- Added whole-build coordination, recipient questionnaires, session learning and clearer change reports under existing owners; still 22 skills.
+- Supported GLOSSARY and legacy/custom vocabulary without automatic migration.
+- Qualified inherited prototype, seam, test-retirement, tracker and handoff wording.
+- Preserved native invocation policies, private evidence and separate installation/publication claims. The v0.1.0-dev tag remains unchanged; new downloads use v0.1.1-dev.
+
 ## Installable development kit — 5 October 2026
 
 - Bundled 22 skills with their required references and source notices.

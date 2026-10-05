@@ -10,6 +10,8 @@ Normal skills may be selected by meaning within the current task's authority. Ex
 
 ## Actual native workers
 
+Resolve each eligible selected skill separately and read its complete substantive source and required branch references. A list of names or one wrapper read is not several completed loads. Reading an explicit-only source for inspection remains distinct from executing it; recommend it to the owner when invocation authority is absent.
+
 Read the live callable collaboration tool contracts. Current supported transport is:
 
 - collaboration.spawn_agent creates a fresh worker; supply task_name, the exact message, and fork_turns: "none" for a minimal independent context. Save the actual returned canonical task name. A requested task_name is only a request; reviewer_identity is the returned canonical name, not an invented UUID.

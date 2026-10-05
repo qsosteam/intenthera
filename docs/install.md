@@ -43,6 +43,8 @@ Claude's resumable independent reviewers need normal session storage; disabling 
 
 Setup refuses an existing `.intenthera` installation, conflicting skill files, symlinks and stale previews. It does not change global skills or app permissions. There is no automatic update or removal yet.
 
+For an existing installation, keep using the kit version that created it for integrity checks. The v0.1.1-dev installer does not check or upgrade v0.1.0-dev installations. Do not delete an existing installation to bypass this refusal; any manual upgrade needs its own reviewed plan and preservation of current work.
+
 ## If setup stops halfway
 
 Keep consuming sessions paused. Do not rerun setup, delete the folder or copy backups over newer work blindly. Preserve `.intenthera/private/` and ask your assistant to inspect its journal.

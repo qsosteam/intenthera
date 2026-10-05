@@ -10,6 +10,8 @@ Verify actual discovery and exact source readback after changes before claiming 
 
 ## Native Agent transport
 
+Load each eligible model-invoked skill through a separate actual native Skill call when discovered; do not combine several skill names into one call. Follow its wrapper to the complete common body and applicable references. If native loading is unavailable, permitted exact-source Read can support an eligible workflow, but cannot bypass explicit-only policy. Report actual loads, not merely intended names.
+
 Inspect the live native schema first. Current Claude Code Agent creates worker contexts; completed resumable workers return an actual agent ID. SendMessage addressed to that returned ID can resume the same context. Explore and Plan are not suitable resumable reviewers: use the installed custom types below when discovered, or resumable general-purpose workers. Native names and argument fields must match the live schema; older hosts with different native names need an observed mapping, not a guessed resume field. [Official native subagent documentation](https://code.claude.com/docs/en/sub-agents) is the capability reference; it is not evidence a particular session exposes the capability.
 
 Setup optionally installs two project-native definitions:

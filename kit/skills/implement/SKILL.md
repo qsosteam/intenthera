@@ -7,6 +7,8 @@ Before using this workflow, follow [installed host startup](../../project/START_
 
 Implement the work described by the user in the spec or tickets.
 
+For a commissioned whole specification or dependent set of build tickets, read [whole-build coordination](references/whole-spec.md). It extends this owner with prerequisite, ownership and integration checks; logical eligibility is not execution authority or tracker closure.
+
 Before building or checking browser-runtime behaviour, including browser-only work without an affected screen, read [browser checks](../delivery-workflow/references/browser-checks.md).
 
 Before building or checking changes to permissions, sensitive data, untrusted input/files, external integrations, dependencies/install scripts or AI/tool actions, read [security guidance](../delivery-workflow/references/security-route.md). Apply relevant controls and misuse checks within this approved build; separately requested specialist routes retain their own invocation restrictions.
