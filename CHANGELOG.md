@@ -1,5 +1,12 @@
 # Changelog
 
+## Editorial visual guide — 5 October 2026
+
+- Introduced a quieter wordmark and custom illustrated chapter overviews.
+- Added a highlighted map-position strip and split busy topics into connected panels.
+- Kept full original decision diagrams in expandable sections and retained the written explanations and navigation.
+- Preserved the documentation-only preview boundary; no installable kit is introduced.
+
 ## Presentation polish — 5 October 2026
 
 - Added an original navy, ivory, teal and amber banner.
