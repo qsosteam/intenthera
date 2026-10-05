@@ -1,6 +1,6 @@
 # The workflow field guide
 
-**Documentation preview.** Current local `/co-plan` is Codex-native. Independent Claude Code support and portable setup remain unverified. [Preview status](status.md) · [Full workflow map](complete-workflow.md)
+**Development kit.** Follow the installed app's native instructions. Full production qualification remains deferred. [Status](status.md) · [Full workflow map](complete-workflow.md)
 
 ## Follow the route
 

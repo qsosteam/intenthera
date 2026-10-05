@@ -1,0 +1,15 @@
+# Refresh and resume
+
+Resume only after `validate_run.py` confirms the manifest/checkpoint and record integrity. Never reconstruct authoritative state from chat.
+
+On interruption, reconcile or retain all in-flight budget reservations, close or reissue assignments with new IDs, and resume from the last valid checkpoint. Do not mutate approved records; append superseding records and invalidate dependents. A new checkpoint must name the exact previously recorded manifest SHA-256 with `--expected-prior-manifest`; a mismatch stops rebasing.
+
+Checkpoint updates serialize on `checkpoints/checkpoint.lock`. Before changing state/manifest, the controller writes `checkpoints/pending-checkpoint.json` containing the exact prior state and intended endpoint bytes. If interrupted, rerun the same checkpoint command with its original label/prior hash: a known intermediate pair restores prior state and retries; a known completed pair is recognized without duplicating the transition. Unknown edits stop recovery and preserve the journal for owner review. Standalone validation rejects a pending transaction until recovery finishes. The journal contains run state and inherits its custody/retention rules; it is excluded from committed manifest membership, not from incident review. This is process-interruption recovery, not a guarantee against hardware/storage loss. Never remove a pending journal to force a PASS.
+
+For refresh, compare source/version/access/runtime identities and review dates. Reopen changed decisive originals, trace affected evidence → claims → sections → evaluations, and rerun only invalidated work when benchmark secrecy remains intact.
+
+This dependency decision is controller-owned, not automatically inferred by the validator. Before changing current membership, preserve the prior `pack-source/section-map.json` under a distinct versioned filename. Append new source/evidence/claim IDs and explicit superseding links without editing approved historical records. Write a durable invalidation note naming changed identities, affected IDs, reasons, old/new section and pack versions, and every dependent evaluation made stale. Absence of an evaluation must be recorded rather than inventing one.
+
+The current `pack-source/section-map.json` contains only sections selected for the next compilation; historical/stale entries remain in archived maps and source files. Never mark old text approved merely to keep it in the active map. Replace affected current entries with newly reviewed versions, retain unaffected entries only after applicability checks, and obtain fresh independent approval for changed material. Until review finishes, retain draft status and do not compile. Superseding links and a custom invalidation note are an audit trail, not a mechanical proof that every dependent was identified.
+
+A changed model/runtime/tool identity, contaminated benchmark, altered oracle/rubric, changed pack content, or material source change makes the corresponding acceptance stale. Preserve prior versions and reasons.

@@ -1,0 +1,7 @@
+# Current work is receiving-project state
+
+This file is guidance, not a fabricated checkpoint or an approved plan. Prefer the receiving project's authoritative current-work record. If none exists and the task authorizes durable records, create the smallest adequate private checkpoint under .intenthera/private/records, following [RECORDS.md](RECORDS.md). Link it from an already authorized project index only when that write is in scope; do not add a new public status system automatically.
+
+A checkpoint identifies the exact current human commission/amendments, outcome and exclusions, active stage and source/requirement revision, authorized scope and designated writers, settled decisions, performed checks and their candidate/environment, independent reviews, open objections/prerequisites, accepted residual risks with real owner rationale, uncertain activity/dispatches, and the next permitted action. Preserve original records, not just a summary. Actual implementation, verification, review, commit, installation, deployment and acceptance states must be separate.
+
+On resume, read that original/current source and applicable installed workflow completely. Revalidate materially changed authority, source/config/input/environment and native runtime identity. Use existing settled decisions rather than restarting the interview; an unavailable or contradictory record holds only affected dependent claims. A installed template, hash, status label or prior agent claim is not completion evidence.

@@ -1,0 +1,21 @@
+# Research contract
+
+- Run ID: `{{RUN_ID}}`
+- Topic/decision: {{TOPIC}}
+- Audience: {{AUDIENCE}}
+- Operation mode: `{{OPERATION_MODE}}`
+- Assurance tier: `{{ASSURANCE_TIER}}`
+- Competencies and verbs: {{COMPETENCIES}}
+- Jurisdiction/population/version: {{APPLICABILITY}}
+- Evidence cutoff and review date: {{DATES}}
+- Source hierarchy and exclusions: {{SOURCES}}
+- Public/private custody, retention, export, deletion: {{CUSTODY}}
+- Hard resource limits: see `resources.json`
+- Per-assignment input-byte/output-byte/wall-time ceilings: {{PACKET_LIMITS}}
+- Coherent synthesis partitions and budgeted packet exceptions: {{SYNTHESIS_PARTITIONS}}
+- Reserved review/finalization/post-install headroom: {{FINALIZATION_HEADROOM}}
+- Target evaluation model/effort: {{TARGET_MODEL}}
+- Acceptance basis: `automated_only`, policy `autonomous-v1`; no human certification
+- Independent oracle review and scorer routes: see `model-routing.yaml`
+- Scorer agreement and bounded automatic repair: {{EVALUATION_POLICY}}
+- Owner approvals and unresolved ambiguity: {{AUTHORITY}}

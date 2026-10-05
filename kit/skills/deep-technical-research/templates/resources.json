@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "TEMPLATE",
+  "operation_mode": "new",
+  "assurance_tier": "standard",
+  "status": "active",
+  "checkpoint_percent": 0,
+  "limits": {
+    "model_calls": {"unit": "calls", "limit": 20, "consumed": 0, "reserved_in_flight": 0},
+    "tool_calls": {"unit": "calls", "limit": 100, "consumed": 0, "reserved_in_flight": 0}
+  },
+  "reservations": {},
+  "events": [],
+  "unavailable_telemetry": [],
+  "stop_reason": null,
+  "uncovered_cells": []
+}

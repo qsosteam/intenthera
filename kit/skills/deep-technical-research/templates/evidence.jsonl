@@ -1,0 +1,1 @@
+{"schema_version":"1.0.0","id":"EVD-0001","run_id":"TEMPLATE","created_at":"1970-01-01T00:00:00Z","author_role":"evidence_worker","status":"candidate","source_id":"SRC-0001","locator":"section or page","authorized_digest":"Example only","extract_hash":null,"observed_at":"1970-01-01T00:00:00Z","applicability":{},"access_rule":"public"}

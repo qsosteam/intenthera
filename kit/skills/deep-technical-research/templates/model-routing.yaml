@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "TEMPLATE",
+  "resolved_at": null,
+  "roles": {
+    "controller": {"requested_model": "resolve-native-role-before-dispatch", "actual_model": null, "effort": "medium", "runtime": null, "tools": [], "fallback_reason": null},
+    "discovery": {"requested_model": "resolve-native-role-before-dispatch", "actual_model": null, "effort": "medium", "runtime": null, "tools": [], "fallback_reason": null},
+    "extraction": {"requested_model": "resolve-native-role-before-dispatch", "actual_model": null, "effort": "medium", "runtime": null, "tools": [], "fallback_reason": null},
+    "synthesis": {"requested_model": "resolve-native-role-before-dispatch", "actual_model": null, "effort": "high", "runtime": null, "tools": [], "fallback_reason": null},
+    "critic": {"requested_model": "resolve-native-role-before-dispatch", "actual_model": null, "effort": "high", "runtime": null, "tools": [], "fallback_reason": null},
+    "citation_auditor": {"requested_model": "resolve-native-role-before-dispatch", "actual_model": null, "effort": "medium", "runtime": null, "tools": [], "fallback_reason": null},
+    "test_author": {"requested_model": "resolve-native-role-before-dispatch", "actual_model": null, "effort": "high", "runtime": null, "tools": [], "fallback_reason": null},
+    "first_scorer": {"requested_model": "resolve-native-role-before-dispatch", "actual_model": null, "effort": "medium", "runtime": null, "tools": [], "fallback_reason": null},
+    "second_scorer": {"requested_model": "resolve-native-role-before-dispatch", "actual_model": null, "effort": "high", "runtime": null, "tools": [], "fallback_reason": null},
+    "evaluation_subject": {"requested_model": null, "actual_model": null, "effort": null, "runtime": null, "tools": [], "fallback_reason": null}
+  },
+  "escalations": []
+}

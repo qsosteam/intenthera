@@ -4,6 +4,6 @@
 
 The workflow draws on selectively adapted ideas from [Matt Pocock's skills](https://github.com/mattpocock/skills) and [Addy Osmani's skills](https://github.com/addyosmani/agent-skills), alongside the owner's requirements for clear authority, independent review and durable original records.
 
-This preview contains newly written explanatory documentation. It does not distribute the local skill library, upstream skill implementations, personal planning transcripts or project resources. Acknowledging a source does not settle the rights to repackage its implementation.
+The development kit includes adapted skill implementations and required runtime references. Their MIT notices and additional upstream attributions are preserved in [third-party notices](../THIRD_PARTY_NOTICES.md) and the runtime licence directory. Publisher-authored setup code and additions are covered by the [licence](../LICENSE).
 
-Before an installable package is released, its exact sources, versions, rights, dependencies and required notices must be audited. No upstream endorsement or compatibility certification is claimed.
+Private planning transcripts, project profiles, test runs and evidence are not distributed. Published research cited by references is not bundled as full source material. No upstream endorsement or compatibility certification is claimed.

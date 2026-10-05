@@ -1,0 +1,1 @@
+{"schema_version":"1.0.0","id":"AUD-0001","run_id":"TEMPLATE","created_at":"1970-01-01T00:00:00Z","author_role":"citation_auditor","status":"planned","subject_ids":["CLM-0001"],"subject_hashes":[],"check_type":"material_claim_semantic","result":"not_run","findings":[],"disposition":null}

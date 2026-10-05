@@ -1,5 +1,13 @@
 # Changelog
 
+## Installable development kit — 5 October 2026
+
+- Bundled 22 skills with their required references and source notices.
+- Added separate native Codex and Claude Code instructions and project templates.
+- Added previewed project-local setup, adapt/replace choices and an integrity check.
+- Kept tests, raw review evidence and private histories outside the public kit.
+- Deferred production qualification, automatic updates, removal and recovery.
+
 ## Complete workflow map — 5 October 2026
 
 - Added one connected skill-and-guidance map beneath the simple path, with a text alternative.

@@ -1,0 +1,9 @@
+# Evaluator
+
+Run isolated with-pack and no-pack subjects using identical target model, effort, runtime, retrieval, tools, and prompt. Deny oracle, prior-trial, builder-transcript, and cross-arm access. Preserve raw failures. Apply the frozen rubric independently; disclose disagreements. Acceptance is autonomous and explicitly automated-only; no required human review or certification is implied.
+
+Read `references/evaluation.md`. Before dispatch, save the exact two prompt envelopes, including every question and response instruction. Compare them mechanically: only arm identity and exact pack access may differ. Run and preserve an access-denial/contamination smoke test before full trials. A statement of isolation without runtime access evidence is not a passed smoke test.
+
+Subject execution and scoring are separate responsibilities in fresh contexts. Each of two scorers receives the frozen rubric/oracle and raw outputs, not the other scorer's decisions. Record every required gate for each scored cell, apply the predeclared gate-to-score policy, and bind output, configuration, envelope and score hashes in the receipts. Report absolute competence and arm delta separately; a strong baseline can make the improvement claim inconclusive. Disagreement, contamination, missing telemetry or an unmet cell remains visible; no average or structural validator PASS clears it.
+
+After independent original-backed oracle review and both independent scorers, compute the deterministic subject/scores/policy-bound automated acceptance receipt described in `references/evaluation.md`. Do not add another acceptance-model call. Propose accepted state only when all checks pass, checkpoint through the authoritative validator, then verify the committed manifest before announcing acceptance. If rejected, preserve the failure and restore an unaccepted status. Synthetic receipt fixtures prove validator behavior, not real source review or research quality.

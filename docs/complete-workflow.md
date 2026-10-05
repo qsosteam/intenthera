@@ -2,7 +2,7 @@
 
 [← Start page](../README.md) · [Full-size map](../assets/guide/complete-workflow.svg) · [Guided tour](workflow.md#map-1)
 
-This covers the maintained **delivery workflow**, not every installed plugin. It is a documentation preview, not an installer or proof of automatic routing.
+This covers the maintained **delivery workflow**, not every installed plugin. The development kit provides setup; the map itself is not proof of automatic routing.
 
 ## Follow the numbers
 
@@ -33,4 +33,4 @@ This covers the maintained **delivery workflow**, not every installed plugin. It
 
 These are references, not extra mandatory skills: security/privacy/source rights/permissions; source checks, frontend, API/shared state and risky assumptions; browser checks, performance, observability and CI/CD; Git, migration and release/recovery; documentation, exact baselines, check evidence and review records. Load only what applies. Specialist security work retains its own commission and gates.
 
-Project rules and the owner’s request control authority. This map changes no skill behaviour. Current local `/co-plan` is Codex-native; independent Claude Code support and portable setup still need qualification.
+Project rules and the owner’s request control authority. The kit includes separate native Codex and Claude Code instructions. Full production and cross-host qualification remain deferred; see [status](status.md).
