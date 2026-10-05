@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 0.2.1-dev — 5 October 2026
+
+- Fixed setup checks in Claude Code caches containing native `.in_use/<PID>` markers.
+- Validate only bounded, regular native marker JSON; keep housekeeping outside the workflow content binding without editing it.
+- Continue refusing unexpected files, unsafe metadata, links, nested metadata folders and source changes.
+- Keep all existing workflow skill bodies unchanged. Older project receipts still require deliberate reviewed migration; old tags remain unchanged.
+
 ## Version 0.2.0-dev — 5 October 2026
 
 - Packaged the existing 22 workflows plus /setup-project as one native Codex/Claude Code plugin.

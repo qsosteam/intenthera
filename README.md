@@ -8,7 +8,7 @@ Plan clearly. Build what was agreed. Check the result. Keep the record.
 
 ## Put it in your project
 
-1. [Download v0.2.0-dev](https://github.com/qsosteam/intenthera/archive/refs/tags/v0.2.0-dev.zip) and unzip it.
+1. [Download v0.2.1-dev](https://github.com/qsosteam/intenthera/archive/refs/tags/v0.2.1-dev.zip) and unzip it.
 2. [Install the plugin in your app](docs/install.md#1-install-the-plugin). You only need the app you use.
 3. Open your project, then ask:
 

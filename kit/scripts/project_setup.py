@@ -18,7 +18,7 @@ import sys
 import uuid
 
 SOURCE = Path(__file__).resolve().parents[1]
-VERSION = '0.2.0-dev'
+VERSION = '0.2.1-dev'
 SKILLS = frozenset('setup-project delivery-workflow clarify-requirements clarify-and-record explore-options focused-research deep-technical-research prototype co-plan write-spec plan-tickets map-decisions domain-modeling module-design assess-architecture implement tdd debugging review-changes handoff writing-for-agents assess-code-quality refactor-for-clarity'.split())
 GUIDANCE = frozenset(('START_HERE.md', 'CURRENT.md', 'RECORDS.md', 'TRACKER.md'))
 EXPLICIT_ONLY = frozenset(('map-decisions', 'clarify-and-record', 'write-spec', 'plan-tickets', 'handoff', 'assess-architecture'))
@@ -208,6 +208,26 @@ def read_plan_file(path: str) -> bytes:
         return data
 
 
+def validate_native_marker(tree: Tree, relative: str) -> None:
+    """Validate Claude-owned cache housekeeping without binding it as workflow."""
+    parts = safe_parts(relative)
+    if len(parts) != 2 or parts[0] != '.in_use' or not re.fullmatch(r'[1-9][0-9]*', parts[1]):
+        raise Conflict('Unexpected native cache marker path: ' + relative)
+    item = tree.snapshot(relative)
+    if item is None or len(item['data']) > 512 or item['mode'] & 0o133:
+        raise Conflict('Unsafe or changed native cache marker: ' + relative)
+    marker = checked_json(item['data'])
+    if (not isinstance(marker, dict) or set(marker) != {'pid', 'procStart'}
+            or type(marker['pid']) is not int or marker['pid'] != int(parts[1])
+            or not isinstance(marker['procStart'], str) or not 1 <= len(marker['procStart']) <= 256):
+        raise Conflict('Invalid native cache marker: ' + relative)
+
+
+def refuse_inventory_error(error: OSError) -> None:
+    """An unenumerated directory cannot be treated as an empty source folder."""
+    raise Conflict('Cannot inventory source directory: ' + str(error.filename)) from error
+
+
 def payload():
     kit = SOURCE
     if not kit.is_dir() or kit.is_symlink():
@@ -215,7 +235,12 @@ def payload():
     tree = Tree(str(SOURCE))
     files = {}
     try:
-        for base, dirs, names in os.walk(kit, followlinks=False):
+        for base, dirs, names in os.walk(kit, followlinks=False, onerror=refuse_inventory_error):
+            directory = Path(base).relative_to(kit).parts
+            if '.in_use' in directory and directory != ('.in_use',):
+                raise Conflict('Native cache metadata must be at the plugin root.')
+            if directory and directory[0] == '.in_use' and (len(directory) != 1 or dirs):
+                raise Conflict('Nested directory in native cache metadata.')
             for name in dirs:
                 if (Path(base) / name).is_symlink():
                     raise Conflict('Symlink in source kit.')
@@ -223,6 +248,9 @@ def payload():
                 relative = (Path(base) / name).relative_to(kit).as_posix()
                 parts = safe_parts(relative)
                 top = parts[0]
+                if top == '.in_use':
+                    validate_native_marker(tree, relative)
+                    continue
                 allowed = (top in ('runtime', 'LICENSES') and len(parts) >= 2
                            or top == 'skills' and len(parts) >= 3 and parts[1] in SKILLS
                            or top == 'project' and len(parts) == 2 and parts[1] in GUIDANCE

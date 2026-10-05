@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "intenthera",
-  "version": "0.2.0-dev",
+  "version": "0.2.1-dev",
   "description": "Turn intent into considered plans and carefully checked work, with one shared workflow for Codex and Claude Code.",
   "author": {"name": "qsosteam"},
   "license": "MIT"

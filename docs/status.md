@@ -2,7 +2,15 @@
 
 [← Start page](../README.md) · [Setup →](install.md)
 
-## Version 0.2.0-dev
+## Version 0.2.1-dev
+
+A narrow compatibility patch for Claude Code's native `.in_use/<PID>` cache markers. It preserves the workflow bodies and deliberate project-rebind boundary. Unknown metadata shapes are refused; concurrent metadata changes can require a retry. Publication and actual installed-cache qualification are separate from source tests and review.
+
+The patch passed all 29 preserved setup/package regression tests and six additional public-CLI tests on macOS with Python 3.14.7. These exercise realistic markers, unchanged preview confirmation, both-host checks, malformed/unsafe metadata and unreadable-directory refusal, and source-drift/consent protection. Test cases include multiple adversarial inputs. All 22 existing workflow bodies/resources remain unchanged.
+
+These are source-candidate checks, not actual installed-cache or desktop acceptance. Native qualification of the released patch remains a separate gate. The earlier native qualification below applies to v0.2.0-dev, not automatically to this patch. Development release limits remain unchanged.
+
+## Version 0.2.0-dev (historical qualification)
 
 A native plugin with 22 existing workflow skills plus /setup-project, designed for independent use in Codex and Claude Code. Project setup copies protected guidance and a host/content binding; shared workflow bodies stay in the plugin. There are no hooks, automatic migration or plugin-settings writes from the setup engine.
 
