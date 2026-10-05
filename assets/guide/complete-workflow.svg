@@ -1,256 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="4820" viewBox="0 0 1100 4820" role="img" aria-labelledby="title desc"><title id="title">The complete delivery workflow — skills, routes and supporting records</title><desc id="desc">Stages zero to six connect project rules, understanding, planning, authorized building, independent review, record keeping and separately authorized publication. Side routes cover evidence, modeling, architecture, diagnosis, standalone quality and continuation. Optional skills retain their invocation restrictions. Every co-plan phase needs three approvals. Missing Spec skips reviewer B and is not assessed. Conditional guidance is not an extra mandatory pipeline. Full route and skill descriptions are in the text alternative.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9" fill="none" stroke="#216C61" stroke-width="1.8"/></marker></defs><rect width="1100" height="4820" rx="22" fill="#FAF8F2"/>
-<text x="30" y="46" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#216C61">INTENTHERA / THE FULL PICTURE</text>
-<text x="30" y="106" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="400" fill="#182D39">The complete workflow</text>
-<text x="30" y="150" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Follow the numbers. Side branches are used only when needed and permitted.</text>
-<g id="s0" data-card="s0"><rect x="30" y="180" width="1040" height="128" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="50" y="220" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#182D39">0 · Read project rules and select the task route</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="2155" viewBox="0 0 640 2155" role="img" aria-labelledby="title desc"><title id="title">The workflow, with skills</title><desc id="desc">Read down one column. Optional supporting skills are listed separately on the reading page. Optional help is not another mandatory stage. Diagnosis or standalone quality work reports at 5. See the reading page for permissions and supporting skills.</desc><rect width="640" height="2155" rx="20" fill="#FAF8F2"/><text x="28" y="42" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#216C61">INTENTHERA / WORKFLOW GUIDE</text>
+<text x="28" y="87" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#182D39">The workflow, with skills</text>
+<text x="28" y="128" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#53666E">Read down one column. Optional supporting skills</text>
+<text x="28" y="157" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#53666E">are listed separately on the reading page.</text>
+<g id="s0" data-card="row"><rect x="24" y="206" width="592" height="169" rx="16" fill="#FFFFFF" stroke="#D5E2DB"/>
+<circle cx="59" cy="242" r="19" fill="#216C61"/>
+<text text-anchor="middle" x="59" y="249" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">0</text>
+<text x="94" y="251" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Choose the route</text>
+<text x="44" y="290" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#216C61">/delivery-workflow</text>
+<text x="44" y="321" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">New work → 1. Approved build → 3.</text>
+<text x="44" y="352" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Review only → 4. Continue → saved stage.</text>
 </g>
-<g data-card="s0">
-<text x="50" y="270" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#216C61">/delivery-workflow</text>
-<text x="350" y="270" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Rules · request · ownership · checkpoint</text>
+<path d="M320 383v24m-6-6 6 6 6-6" fill="none" stroke="#216C61" stroke-width="2.5"/>
+<g id="s1" data-card="row"><rect x="24" y="419" width="592" height="200" rx="16" fill="#FFFFFF" stroke="#D5E2DB"/>
+<circle cx="59" cy="455" r="19" fill="#216C61"/>
+<text text-anchor="middle" x="59" y="462" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">1</text>
+<text x="94" y="464" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Understand</text>
+<text x="44" y="503" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#216C61">/clarify-requirements · commissioned</text>
+<text x="44" y="534" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">interview</text>
+<text x="44" y="565" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#216C61">/explore-options · unsettled approaches</text>
+<text x="44" y="596" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Reuse answers that are already clear.</text>
 </g>
-<g id="rnew" data-card="rnew"><rect x="30" y="340" width="320" height="94" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="50" y="380" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#182D39">New or unclear → 1</text>
-<text x="50" y="423" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Settle the request</text>
+<path d="M320 627v24m-6-6 6 6 6-6" fill="none" stroke="#216C61" stroke-width="2.5"/>
+<g id="s2" data-card="row"><rect x="24" y="663" width="592" height="262" rx="16" fill="#FFFFFF" stroke="#D5E2DB"/>
+<circle cx="59" cy="699" r="19" fill="#216C61"/>
+<text text-anchor="middle" x="59" y="706" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">2</text>
+<text x="94" y="708" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Plan</text>
+<text x="44" y="747" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#216C61">/co-plan · when commissioned</text>
+<text x="44" y="778" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Understand → plan → find risks → strengthen.</text>
+<text x="44" y="809" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Author + 2 reviewers approve every phase.</text>
+<text x="44" y="840" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#216C61">/write-spec + /plan-tickets · by request</text>
+<text x="44" y="871" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Planning only? Hand over at 5.</text>
+<text x="44" y="902" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Building needs its own authority.</text>
 </g>
-<g id="rbuild" data-card="rbuild"><rect x="390" y="340" width="320" height="94" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="410" y="380" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#182D39">Approved build → 3</text>
-<text x="410" y="423" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Keep the accepted plan</text>
+<path d="M320 933v24m-6-6 6 6 6-6" fill="none" stroke="#216C61" stroke-width="2.5"/>
+<g id="s3" data-card="row"><rect x="24" y="969" width="592" height="200" rx="16" fill="#FFFFFF" stroke="#D5E2DB"/>
+<circle cx="59" cy="1005" r="19" fill="#216C61"/>
+<text text-anchor="middle" x="59" y="1012" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">3</text>
+<text x="94" y="1014" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Build and test</text>
+<text x="44" y="1053" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#216C61">/implement</text>
+<text x="44" y="1084" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#216C61">/tdd · where appropriate at agreed seams</text>
+<text x="44" y="1115" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Unexpected failure? /debugging.</text>
+<text x="44" y="1146" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Fix only with authority, then check again.</text>
 </g>
-<g id="rreview" data-card="rreview"><rect x="750" y="340" width="320" height="94" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="770" y="380" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#182D39">Review only → 4</text>
-<text x="770" y="423" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Report; do not repair</text>
+<path d="M320 1177v24m-6-6 6 6 6-6" fill="none" stroke="#216C61" stroke-width="2.5"/>
+<g id="s4" data-card="row"><rect x="24" y="1213" width="592" height="262" rx="16" fill="#FFFFFF" stroke="#D5E2DB"/>
+<circle cx="59" cy="1249" r="19" fill="#216C61"/>
+<text text-anchor="middle" x="59" y="1256" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">4</text>
+<text x="94" y="1258" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Review independently</text>
+<text x="44" y="1297" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#216C61">/review-changes</text>
+<text x="44" y="1328" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">A: standards + quality. B: requirements.</text>
+<text x="44" y="1359" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#216C61">/assess-code-quality · deeper check with A</text>
+<text x="44" y="1390" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">No spec? Skip B; Spec not assessed.</text>
+<text x="44" y="1421" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Required fixes → 3, then fresh review at 4.</text>
+<text x="44" y="1452" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Missing required proof? Hold that claim.</text>
 </g>
-<g id="rdiag" data-card="rdiag"><rect x="30" y="458" width="320" height="94" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="50" y="498" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#182D39">Diagnosis → report at 5</text>
-<text x="50" y="541" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">/debugging</text>
+<path d="M320 1483v24m-6-6 6 6 6-6" fill="none" stroke="#216C61" stroke-width="2.5"/>
+<g id="s5" data-card="row"><rect x="24" y="1519" width="592" height="200" rx="16" fill="#FFFFFF" stroke="#D5E2DB"/>
+<circle cx="59" cy="1555" r="19" fill="#216C61"/>
+<text text-anchor="middle" x="59" y="1562" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">5</text>
+<text x="94" y="1564" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Record and hand over</text>
+<text x="44" y="1603" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Result, evidence, gaps and next action.</text>
+<text x="44" y="1634" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Closing planning? Preserve original wording</text>
+<text x="44" y="1665" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">in a complete, checked master document.</text>
+<text x="44" y="1696" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#216C61">/handoff · by request for a session transfer</text>
 </g>
-<g id="rquality" data-card="rquality"><rect x="390" y="458" width="320" height="94" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="410" y="498" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#182D39">Quality → report at 5</text>
-<text x="410" y="541" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">/assess-code-quality</text>
+<path d="M320 1727v24m-6-6 6 6 6-6" fill="none" stroke="#216C61" stroke-width="2.5"/>
+<g id="s6" data-card="row"><rect x="24" y="1763" width="592" height="200" rx="16" fill="#FFFFFF" stroke="#D5E2DB"/>
+<circle cx="59" cy="1799" r="19" fill="#216C61"/>
+<text text-anchor="middle" x="59" y="1806" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">6</text>
+<text x="94" y="1808" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Publish and verify</text>
+<text x="44" y="1847" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Publish only with permission and readiness.</text>
+<text x="44" y="1878" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Check what actually went live.</text>
+<text x="44" y="1909" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Failed readback? Hold the success claim.</text>
+<text x="44" y="1940" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53666E">Owner acceptance remains separate.</text>
 </g>
-<g id="rresume" data-card="rresume"><rect x="750" y="458" width="320" height="94" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="770" y="498" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#182D39">Continue → saved stage</text>
-<text x="770" y="541" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Same scope + permission</text>
-</g>
-<path id="start" data-from="s0" data-to="s1" d="M750 566V620" fill="none" stroke="#216C61" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="30" y="610" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#216C61">OPTIONAL SKILLS</text>
-<g id="s1" data-card="s1"><rect x="430" y="640" width="640" height="328" rx="18" fill="#FFFFFF" stroke="#B8D1C8" stroke-width="2"/><circle cx="462" cy="678" r="19" fill="#182D39"/>
-<text x="455" y="686" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#FAF8F2">1</text>
-<text x="494" y="687" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#182D39">Understand the request</text>
-<text x="450" y="736" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" fill="#182D39">Reuse answers. Ask only what matters.</text>
-<g id="clarify" data-card="clarify"><rect x="450" y="764" width="600" height="86" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="470" y="804" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">/clarify-requirements</text>
-<text x="470" y="839" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Interview only when commissioned</text>
-</g>
-<g id="options" data-card="options"><rect x="450" y="864" width="600" height="86" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="470" y="904" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">/explore-options</text>
-<text x="470" y="939" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Compare unsettled approaches</text>
-</g>
-</g>
-<g id="evidence" data-card="evidence"><rect x="30" y="640" width="350" height="400" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="50" y="680" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#182D39">Fill evidence gaps</text>
-</g>
-<g data-card="evidence">
-<text x="50" y="723" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">/focused-research</text>
-<text x="50" y="757" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Bounded source questions</text>
-<text x="50" y="810" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">/deep-technical-research</text>
-<text x="50" y="844" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Deep technical work</text>
-<text x="50" y="878" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">By request</text>
-<text x="50" y="930" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">/prototype</text>
-<text x="50" y="964" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Authorised experiment</text>
-<text x="50" y="1010" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Findings + limits → 1 or 2</text>
-</g>
-<path id="evidenceback" data-from="evidence" data-to="s1" d="M380 842H422" fill="none" stroke="#8CAB9E" stroke-width="2" stroke-dasharray="6 6"/>
-<path id="understandplan" data-from="s1" data-to="s2" d="M750 968V1120" fill="none" stroke="#216C61" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="775" y="1053" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Outcome + boundaries</text>
-<g id="helpers" data-card="helpers"><rect x="30" y="1120" width="350" height="396" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="50" y="1160" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#182D39">Keep the design clear</text>
-</g>
-<g data-card="helpers">
-<text x="50" y="1203" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">/clarify-and-record</text>
-<text x="50" y="1237" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Interview + glossary</text>
-<text x="50" y="1271" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">By request</text>
-<text x="50" y="1323" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">/domain-modeling</text>
-<text x="50" y="1357" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Agree terms + decisions</text>
-<text x="50" y="1409" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">/module-design</text>
-<text x="50" y="1443" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Clear code interfaces</text>
-<text x="50" y="1489" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Glossary + decision records</text>
-</g>
-<path id="helpersplan" data-from="helpers" data-to="s2" d="M380 1309H422" fill="none" stroke="#8CAB9E" stroke-width="2" stroke-dasharray="6 6"/>
-<g id="s2" data-card="s2"><rect x="430" y="1140" width="640" height="660" rx="18" fill="#FFFFFF" stroke="#B8D1C8" stroke-width="2"/><circle cx="462" cy="1178" r="19" fill="#182D39"/>
-<text x="455" y="1186" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#FAF8F2">2</text>
-<text x="494" y="1187" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#182D39">Agree the plan</text>
-<text x="450" y="1236" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" fill="#182D39">Reuse a sound plan, or plan</text>
-<text x="450" y="1272" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" fill="#182D39">the bounded work directly.</text>
-<g id="coplan" data-card="coplan"><rect x="450" y="1300" width="600" height="330" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="470" y="1340" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">/co-plan · when commissioned</text>
-</g>
-<g id="cp_u" data-card="cp_u"><rect x="470" y="1370" width="250" height="84" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="490" y="1410" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Understand</text>
-<text x="490" y="1445" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">3 approvals</text>
-</g>
-<g id="cp_p" data-card="cp_p"><rect x="780" y="1370" width="250" height="84" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="800" y="1410" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Plan</text>
-<text x="800" y="1445" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">3 approvals</text>
-</g>
-<g id="cp_m" data-card="cp_m"><rect x="470" y="1474" width="250" height="84" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="490" y="1514" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Find risks</text>
-<text x="490" y="1549" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">3 approvals</text>
-</g>
-<g id="cp_h" data-card="cp_h"><rect x="780" y="1474" width="250" height="84" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="800" y="1514" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Strengthen</text>
-<text x="800" y="1549" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">3 approvals</text>
-</g>
-<path id="cp_up" data-from="cp_u" data-to="cp_p" d="M720 1412H769" fill="none" stroke="#216C61" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path id="cp_pm" data-from="cp_p" data-to="cp_m" d="M905 1454V1464H595V1472" fill="none" stroke="#216C61" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path id="cp_mh" data-from="cp_m" data-to="cp_h" d="M720 1516H769" fill="none" stroke="#216C61" stroke-width="2.5" marker-end="url(#arrow)"/>
-<g data-card="coplan">
-<text x="470" y="1614" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Same version · author + 2 reviewers</text>
-</g>
-<text x="450" y="1682" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">/write-spec + /plan-tickets</text>
-<text x="450" y="1720" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">By request · reuse adequate records</text>
-<text x="450" y="1764" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Approved plan + acceptance checks</text>
-</g>
-<g id="decisions" data-card="decisions"><rect x="30" y="1570" width="350" height="198" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="50" y="1610" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#182D39">Long effort?</text>
-<text x="50" y="1653" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">/map-decisions</text>
-<text x="50" y="1687" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">By request · resolve decisions</text>
-<text x="50" y="1721" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Not a build pipeline</text>
-</g>
-<path id="decisionplan" data-from="decisions" data-to="s2" d="M380 1651H422" fill="none" stroke="#8CAB9E" stroke-width="2" stroke-dasharray="6 6"/>
-<g id="buildgate" data-card="buildgate"><rect x="540" y="1880" width="420" height="74" rx="16" fill="#FFF1D6" stroke="#A57420" stroke-width="1.5"/>
-<text x="560" y="1920" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#182D39">Building authorised?</text>
-</g>
-<path id="plangate" data-from="s2" data-to="buildgate" d="M750 1800V1871" fill="none" stroke="#216C61" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path id="buildyes" data-from="buildgate" data-to="s3" d="M750 1954V2010" fill="none" stroke="#216C61" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="772" y="1992" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Yes</text>
-<path id="planonly" data-from="buildgate" data-to="s5" d="M540 1917H402V3440H422" fill="none" stroke="#216C61" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="30" y="1850" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#956B25">Planning only → 5</text>
-<g id="s3" data-card="s3"><rect x="430" y="2030" width="640" height="350" rx="18" fill="#FFFFFF" stroke="#B8D1C8" stroke-width="2"/><circle cx="462" cy="2068" r="19" fill="#182D39"/>
-<text x="455" y="2076" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#FAF8F2">3</text>
-<text x="494" y="2077" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#182D39">Build and test</text>
-<text x="450" y="2126" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#216C61">/implement</text>
-<g id="tdd" data-card="tdd"><rect x="450" y="2160" width="600" height="98" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="470" y="2200" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">/tdd · where appropriate</text>
-<text x="470" y="2243" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Test-first at agreed test surfaces</text>
-</g>
-<text x="450" y="2304" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" fill="#182D39">Small piece → build → check → repeat</text>
-<text x="450" y="2350" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Baseline + check evidence</text>
-</g>
-<g id="debug" data-card="debug"><rect x="30" y="2030" width="350" height="267" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="50" y="2070" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#182D39">Unexpected failure?</text>
-<text x="50" y="2113" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">/debugging</text>
-<text x="50" y="2147" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Establish the cause</text>
-<text x="50" y="2181" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Fix only with permission</text>
-<text x="50" y="2215" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">/implement owns the fix</text>
-<text x="50" y="2249" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Then check again → 3</text>
-</g>
-<path id="debugsupport" data-from="debug" data-to="s3" d="M380 2170H422" fill="none" stroke="#8CAB9E" stroke-width="2" stroke-dasharray="6 6"/>
-<g id="architecture" data-card="architecture"><rect x="30" y="2350" width="350" height="195" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="50" y="2390" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#182D39">Structural problem?</text>
-<text x="50" y="2433" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">/assess-architecture</text>
-<text x="50" y="2467" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">By request · assess first</text>
-<text x="50" y="2501" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Chosen new idea → 1</text>
-</g>
-<path id="buildreview" data-from="s3" data-to="s4" d="M750 2380V2520" fill="none" stroke="#216C61" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="775" y="2435" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Exact change +</text>
-<text x="775" y="2471" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">check evidence</text>
-<g id="s4" data-card="s4"><rect x="430" y="2540" width="640" height="600" rx="18" fill="#FFFFFF" stroke="#B8D1C8" stroke-width="2"/><circle cx="462" cy="2578" r="19" fill="#182D39"/>
-<text x="455" y="2586" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#FAF8F2">4</text>
-<text x="494" y="2587" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#182D39">Independently review</text>
-<text x="450" y="2636" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#216C61">/review-changes</text>
-<g id="review_a" data-card="review_a"><rect x="450" y="2660" width="600" height="160" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="470" y="2700" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">A · Standards + quality</text>
-<text x="470" y="2743" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Screen only is not a ship verdict</text>
-<text x="470" y="2777" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">/assess-code-quality</text>
-<text x="470" y="2811" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Deeper check: same A, when required</text>
-</g>
-<g id="review_b" data-card="review_b"><rect x="450" y="2840" width="600" height="118" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="470" y="2880" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">B · Requirements</text>
-<text x="470" y="2923" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">No spec? Skip B · Spec not assessed</text>
-</g>
-<text x="450" y="3002" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" fill="#182D39">Keep all results separate.</text>
-<text x="450" y="3043" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Missing required proof? Hold the claim.</text>
-<text x="450" y="3088" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">Report / cleared build → 5</text>
-</g>
-<g id="refactor" data-card="refactor"><rect x="30" y="2580" width="350" height="267" rx="16" fill="#FFFFFF" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="50" y="2620" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#182D39">Readability cleanup?</text>
-<text x="50" y="2663" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">/refactor-for-clarity</text>
-<text x="50" y="2697" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#182D39">Checked behaviour unchanged</text>
-<text x="50" y="2731" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Only when authorised</text>
-<text x="50" y="2765" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Recheck + review</text>
-<text x="50" y="2799" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Return to 3, then 4</text>
-</g>
-<path id="cleanup" data-from="refactor" data-to="s3" d="M380 2660H390V2250H396Q402 2242 408 2250H422" fill="none" stroke="#A57420" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path id="reviewfix" data-from="s4" data-to="s3" d="M1070 2970H1090V2250H1078" fill="none" stroke="#A57420" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="30" y="2925" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#956B25">Required findings?</text>
-<text x="30" y="2963" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Authorised fix → 3, then 4</text>
-<path id="reviewrecord" data-from="s4" data-to="s5" d="M750 3140V3270" fill="none" stroke="#216C61" stroke-width="2.5" marker-end="url(#arrow)"/>
-<g id="s5" data-card="s5"><rect x="430" y="3290" width="640" height="300" rx="18" fill="#FFFFFF" stroke="#B8D1C8" stroke-width="2"/><circle cx="462" cy="3328" r="19" fill="#182D39"/>
-<text x="455" y="3336" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#FAF8F2">5</text>
-<text x="494" y="3337" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#182D39">Record and hand over</text>
-<text x="450" y="3386" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" fill="#182D39">Result · evidence · gaps · next action</text>
-<text x="450" y="3431" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Closing planning? Master keeps original</text>
-<text x="450" y="3465" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">questions, answers and decisions verbatim.</text>
-<text x="450" y="3516" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#182D39">/handoff · by request for a new session</text>
-<text x="450" y="3558" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Built ≠ checked ≠ installed ≠ accepted</text>
-</g>
-<g id="publishgate" data-card="publishgate"><rect x="490" y="3670" width="520" height="84" rx="16" fill="#FFF1D6" stroke="#A57420" stroke-width="1.5"/>
-<text x="510" y="3710" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#182D39">Publish authorised + ready?</text>
-</g>
-<path id="recordgate" data-from="s5" data-to="publishgate" d="M750 3590V3661" fill="none" stroke="#216C61" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="30" y="3707" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#956B25">No? Finish with the handover.</text>
-<path id="publishyes" data-from="publishgate" data-to="s6" d="M750 3754V3860" fill="none" stroke="#216C61" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="772" y="3810" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Yes</text>
-<g id="s6" data-card="s6"><rect x="430" y="3880" width="640" height="260" rx="18" fill="#FFFFFF" stroke="#B8D1C8" stroke-width="2"/><circle cx="462" cy="3918" r="19" fill="#182D39"/>
-<text x="455" y="3926" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#FAF8F2">6</text>
-<text x="494" y="3927" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#182D39">Publish and verify</text>
-<text x="450" y="3976" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" fill="#182D39">Publish the exact reviewed result.</text>
-<text x="450" y="4020" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" fill="#182D39">Check what actually went live.</text>
-<text x="450" y="4064" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Failure? Report; hold the success claim.</text>
-<text x="450" y="4107" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Owner acceptance stays separate.</text>
-</g>
-<path d="M30 4210H1070" fill="none" stroke="#8CAB9E" stroke-width="2" stroke-dasharray="6 6"/>
-<text x="30" y="4252" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#216C61">GUIDANCE BESIDE THE WORK / READ ONLY WHAT APPLIES</text>
-<g id="safe" data-card="safe"><rect x="30" y="4290" width="320" height="215" rx="16" fill="#EDF3EE" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="50" y="4330" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#216C61">Safety</text>
-<text x="50" y="4373" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Permissions + privacy</text>
-<text x="50" y="4407" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Source rights</text>
-<text x="50" y="4441" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Specialists: by request</text>
-</g>
-<g id="sound" data-card="sound"><rect x="390" y="4290" width="320" height="215" rx="16" fill="#EDF3EE" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="410" y="4330" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#216C61">Sound design</text>
-<text x="410" y="4373" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Source checks</text>
-<text x="410" y="4407" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">API + shared state</text>
-<text x="410" y="4441" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Screens + errors</text>
-<text x="410" y="4475" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Risky assumptions</text>
-</g>
-<g id="real" data-card="real"><rect x="750" y="4290" width="320" height="215" rx="16" fill="#EDF3EE" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="770" y="4330" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#216C61">Real-world checks</text>
-<text x="770" y="4373" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Browser journeys</text>
-<text x="770" y="4407" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Performance</text>
-<text x="770" y="4441" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Logs + traces</text>
-<text x="770" y="4475" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">CI/CD</text>
-</g>
-<g id="change" data-card="change"><rect x="30" y="4530" width="320" height="215" rx="16" fill="#EDF3EE" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="50" y="4570" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#216C61">Change + recovery</text>
-<text x="50" y="4613" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Git + versions</text>
-<text x="50" y="4647" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Migration</text>
-<text x="50" y="4681" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Release + recovery</text>
-</g>
-<g id="records" data-card="records"><rect x="390" y="4530" width="320" height="215" rx="16" fill="#EDF3EE" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="410" y="4570" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#216C61">Keep the record</text>
-<text x="410" y="4613" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Docs + decisions</text>
-<text x="410" y="4647" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Exact baselines</text>
-<text x="410" y="4681" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Check receipts</text>
-<text x="410" y="4715" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">Separate reviews</text>
-</g>
-<g id="agentdocs" data-card="agentdocs"><rect x="750" y="4530" width="320" height="215" rx="16" fill="#EDF3EE" stroke="#DCE3D9" stroke-width="1.5"/>
-<text x="770" y="4570" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#216C61">Instruction edits</text>
-<text x="770" y="4613" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">/writing-for-agents</text>
-<text x="770" y="4647" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">When editing agent</text>
-<text x="770" y="4681" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">instructions</text>
-</g>
-<text x="30" y="4780" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#182D39">→ number: jump to stage · Dashed: optional support · Amber: permission gates</text>
-</svg>
+<text x="28" y="2016" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#216C61">Optional help is not another mandatory stage.</text>
+<text x="28" y="2045" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#216C61">Diagnosis or standalone quality work reports at</text>
+<text x="28" y="2074" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#216C61">5. See the reading page for permissions and</text>
+<text x="28" y="2103" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#216C61">supporting skills.</text></svg>

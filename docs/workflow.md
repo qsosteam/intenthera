@@ -6,17 +6,15 @@
 
 ## Follow the route
 
-Start at Map 1. Follow **Continue** to the next chapter; **Back to overview** returns to your place. The same stage numbers appear throughout.
+Start at Map 1. Read each image from top to bottom, then follow **Continue**. Stages 0–6 match the start-page route; map numbers are reading chapters, not extra steps.
 
-Illustrations show the route at a glance. Open **Full decision paths** for the original diagram and fuller explanation. Click images for a larger view.
+Arrows show a sequence. Choice maps name their alternatives. The review cards show two parallel roles, not a choice between reviewers. Full rules stay under **Full decision paths**.
 
 Skill names start with `/`. Use only eligible skills; explicit-only routes still need a request. You retain decisions and permissions. Not every task builds or publishes.
 
 <a id="map-1"></a>
 
 ## Map 1 — The whole journey
-
-![You are here: Map 1 of 6.](../assets/guide/position-1.svg)
 
 ![Map 1 reading overview: journey. Exact paths follow below.](../assets/guide/journey.svg)
 
@@ -59,8 +57,6 @@ Read project rules first. Follow the requested route. Building and publishing ea
 ## Map 2 — 1 · Understand the request
 
 You arrive from **0 · Read project rules and select the task route**. `/delivery-workflow` selects the appropriate eligible route; it does not give itself permission to do extra work.
-
-![You are here: Map 2 of 6.](../assets/guide/position-2.svg)
 
 ![Map 2 reading overview: understand. Exact paths follow below.](../assets/guide/understand.svg)
 
@@ -106,11 +102,14 @@ Reuse settled answers. Fill only real gaps. Ordinary clarification needs no full
 
 You arrive with a **clear outcome, boundaries and remaining evidence**. The project determines the necessary planning depth.
 
-![You are here: Map 3 of 6.](../assets/guide/position-3.svg)
-
 ![Map 3 reading overview: plan route. Exact paths follow below.](../assets/guide/plan-route.svg)
 
-![Map 3 reading overview: plan deep. Exact paths follow below.](../assets/guide/plan-deep.svg)
+<details>
+<summary>Using /co-plan? See its four phases</summary>
+
+![Four commissioned /co-plan phases, read top to bottom.](../assets/guide/plan-deep.svg)
+
+</details>
 
 <details>
 <summary>Full decision paths — original diagram</summary>
@@ -156,8 +155,6 @@ Reuse adequate plans. Optional `/co-plan` has four phases, with three approvals 
 
 You arrive with an **approved plan and acceptance checks**, plus authority to build. `/implement` owns changes; `/tdd` supports test-first work at agreed interfaces.
 
-![You are here: Map 4 of 6.](../assets/guide/position-4.svg)
-
 ![Map 4 reading overview: build. Exact paths follow below.](../assets/guide/build.svg)
 
 <details>
@@ -198,11 +195,14 @@ Build in checked pieces. Use `/tdd` where appropriate. Unexpected failures go to
 
 You arrive with the **exact candidate, original baseline and check evidence**. `/review-changes` coordinates two independent nonauthor reviewers.
 
-![You are here: Map 5 of 6.](../assets/guide/position-5.svg)
-
 ![Map 5 reading overview: review roles. Exact paths follow below.](../assets/guide/review-roles.svg)
 
-![Map 5 reading overview: review outcomes. Exact paths follow below.](../assets/guide/review-outcomes.svg)
+<details>
+<summary>What happens after review?</summary>
+
+![Review outcomes: corrections, missing evidence or a cleared handover.](../assets/guide/review-outcomes.svg)
+
+</details>
 
 <details>
 <summary>Full decision paths — original diagram</summary>
@@ -248,11 +248,14 @@ A checks standards and quality; B checks requirements. No spec? Skip B and repor
 
 You arrive with the **result and its actual evidence**. This might be completed planning, diagnosis, a review report, or reviewed built work—not necessarily code ready to release.
 
-![You are here: Map 6 of 6.](../assets/guide/position-6.svg)
-
 ![Map 6 reading overview: record. Exact paths follow below.](../assets/guide/record.svg)
 
-![Map 6 reading overview: publish. Exact paths follow below.](../assets/guide/publish.svg)
+<details>
+<summary>Publishing authorised and ready? Continue to stage 6</summary>
+
+![Stage 6: publish the authorised result, read it back and record its limits.](../assets/guide/publish.svg)
+
+</details>
 
 <details>
 <summary>Full decision paths — original diagram</summary>

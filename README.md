@@ -21,22 +21,24 @@ Plan clearly. Build what was agreed. Check the result. Keep the record.
 ```mermaid
 flowchart LR
   A["1 · Install plugin<br/>Shared skills and tools"] --> B["2 · Set up project<br/>Your rules and records"]
-  B --> C["3 · Follow workflow<br/>Start at map 0 below"]
+  B --> C["3 · Follow workflow<br/>Start at stage 0 below"]
 ```
 
 Already using the old kit? Keep it working and [review migration first](docs/migration.md). Do not install duplicate skill sources.
 
 ## Start here
 
+Read down the numbered path. Use the same stage numbers in the [guided tour](docs/workflow.md#map-1).
+
 ![The connected normal build route, stages 0–6.](assets/guide/main-route.svg)
 
-## The full picture
+**[Follow the route, one stage at a time →](docs/workflow.md#map-1)**
 
-![The complete delivery workflow: skills, branches, checks and supporting records.](assets/guide/complete-workflow.svg)
+## Want the detail?
 
-[Open full-size](assets/guide/complete-workflow.svg) · [Read the map](docs/complete-workflow.md) · **[Follow the guided tour →](docs/workflow.md#map-1)**
+[Workflow with skills](docs/complete-workflow.md) · [Optional supporting skills](docs/complete-workflow.md#optional-help) · [Detailed decision paths](docs/workflow.md#map-1)
 
-This maps the maintained delivery workflow—not every installed plugin. Use only the branches needed and permitted for the task.
+The main path stays simple. Branches and supporting rules appear only when you need them.
 
 ## What stays yours
 

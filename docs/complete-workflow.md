@@ -1,8 +1,15 @@
-# Read the full map
+# The workflow, with skills
 
 [← Start page](../README.md) · [Full-size map](../assets/guide/complete-workflow.svg) · [Guided tour](workflow.md#map-1)
 
 This covers the maintained **delivery workflow**, not every installed plugin. The development kit provides setup; the map itself is not proof of automatic routing.
+
+![The workflow with skills: a single top-to-bottom route, stages 0–6.](../assets/guide/complete-workflow.svg)
+
+[Follow each stage →](workflow.md#map-1) · [Optional help ↓](#optional-help)
+
+<details>
+<summary>Stage-by-stage rules and exceptions</summary>
 
 ## Follow the numbers
 
@@ -14,7 +21,11 @@ This covers the maintained **delivery workflow**, not every installed plugin. Th
 5. **Record and hand over.** Keep result, evidence, gaps and next permitted action. Before closing applicable planning, reconcile the original questions, answers and final decisions verbatim into a complete master. Summaries do not replace originals. `/handoff` is an explicit portable-session transfer, not that master. Built, checked, reviewed, installed and accepted are different states.
 6. **Publish and verify.** Publish only with separate authority and readiness. Check the actual published result. Failed readback holds the success claim; owner acceptance stays separate.
 
+</details>
+
 ## Optional help
+
+Choose only what the task needs and permits. These are supporting tools, not another sequence to complete.
 
 | Need | Skill and boundary |
 | --- | --- |
@@ -28,6 +39,12 @@ This covers the maintained **delivery workflow**, not every installed plugin. Th
 | Accepted requirements or build slices | `/write-spec`, `/plan-tickets` — by request; reuse adequate records |
 | Structural assessment | `/assess-architecture` — by request; a chosen idea returns to understanding |
 | Agent instruction edits | `/writing-for-agents` |
+| Make checked code easier to follow | `/refactor-for-clarity` — authorised only; preserve behaviour, recheck and review |
+
+Diagnosis-only uses `/debugging`; standalone existing-code quality uses `/assess-code-quality`. Both report their findings at stage 5 without gaining repair authority. Continue restores the saved stage and permission.
+
+<details>
+<summary>Supporting guidance — only when relevant</summary>
 
 ## The guidance rail
 
@@ -36,3 +53,5 @@ The same map now includes conditional whole-build coordination under /implement;
 These are references, not extra mandatory skills: security/privacy/source rights/permissions; source checks, frontend, API/shared state and risky assumptions; browser checks, performance, observability and CI/CD; Git, migration and release/recovery; documentation, exact baselines, check evidence and review records. Load only what applies. Specialist security work retains its own commission and gates.
 
 Project rules and the owner’s request control authority. The kit includes separate native Codex and Claude Code instructions. Full production and cross-host qualification remain deferred; see [status](status.md).
+
+</details>
