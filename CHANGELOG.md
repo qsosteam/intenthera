@@ -1,5 +1,13 @@
 # Changelog
 
+## Complete workflow map — 5 October 2026
+
+- Added one connected skill-and-guidance map beneath the simple path, with a text alternative.
+- Shortened landing-page wording and moved fuller chapter explanations into their existing expandable sections.
+- Made conditional routes, per-phase planning approvals and missing-Spec handling explicit.
+- Moved the banner mark clear of the wordmark.
+- Kept the documentation-preview scope; no skills or installer were published.
+
 ## Editorial visual guide — 5 October 2026
 
 - Introduced a quieter wordmark and custom illustrated chapter overviews.

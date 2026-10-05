@@ -1,7 +1,9 @@
 # Visual guide artwork
 
-Original, editable SVG artwork for Intenthera's documentation preview. No external fonts, image services, scripts or artwork dependencies are required.
+Original, editable SVGs. No external fonts, scripts or artwork dependencies.
 
-The landing-page wordmark is `banner.svg`. The `guide/position-*` images highlight the current **map number**, not an execution stage or permission. The other guide images are reading overviews. Exact branching rules remain in the original Mermaid diagrams under **Full decision paths** in the workflow tour, alongside the written explanations.
+`banner.svg` is the landing-page wordmark. `guide/main-route.svg` is the simple path; `guide/complete-workflow.svg` connects the maintained delivery skills, branches and conditional guidance. Its [text equivalent](../docs/complete-workflow.md) retains the route qualifications.
 
-When changing the workflow, update affected illustrations and text together, then check the full diagram, chapter navigation, source safety and actual GitHub rendering. Do not treat simplified cards as the authoritative decision paths. Keep skill names `/`-prefixed and the documentation-preview limitations explicit.
+The `guide/position-*` strips identify **map numbers**, not execution stages. Other chapter images are reading overviews; full original diagrams and explanations remain under **Full decision paths**.
+
+Update affected artwork and text together. Check sources, links, privacy, element overlap, embedded label readability and actual GitHub rendering. Full-size viewing does not excuse an unreadable embedded map. Keep skill names `/`-prefixed and preview limits clear.

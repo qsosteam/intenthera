@@ -1,20 +1,14 @@
 # The workflow field guide
 
-From intent to outcome, without losing the thread.
+**Documentation preview.** Current local `/co-plan` is Codex-native. Independent Claude Code support and portable setup remain unverified. [Preview status](status.md) · [Full workflow map](complete-workflow.md)
 
-A shared system for Codex and Claude Code that keeps decisions, plans, implementation and evidence connected—from the first conversation to the finished project.
+## Follow the route
 
-**Development preview — 5 October 2026.** This describes the reviewed local workflow and the intended reusable package. It is not an installation-ready release. The current local `/co-plan` implementation is Codex-native; independent Claude Code support remains to be developed and qualified. Other portable setup and host claims also remain untested. Nothing in this document installs files or grants permission to change a project.
+Start at Map 1. Follow **Continue** to the next chapter; **Back to overview** returns to your place. The same stage numbers appear throughout.
 
-## How to follow these maps
+Illustrations show the route at a glance. Open **Full decision paths** for the original diagram and fuller explanation. Click images for a larger view.
 
-Map 1 is the whole journey. Maps 2–6 open up its numbered stages. The same stage numbers, names and handover points appear everywhere. Follow **Continue** below each diagram; **Back to overview** returns to your position in the whole journey. Side routes identify exactly where they return. Every diagram has a text explanation, so understanding does not depend on colour or rendering.
-
-**Your route:** Map 1 overview → Map 2 understand → Map 3 plan → Map 4 build → Map 5 review → Map 6 hand over and publish. Already-approved work can enter at its relevant map.
-
-Each chapter starts with a highlighted “you are here” strip and illustrated reading overviews. They orient you; they do not replace the exact rules. Open **Full decision paths** below the illustrations for the complete original diagram. The original written explanation remains underneath. Click an illustration to view it at full size; the expanded Mermaid diagrams also retain zoom controls. Labels and text carry meaning without colour dependence.
-
-Skill names always begin with `/`. These names identify workflow instructions, not shell commands. The assistant selects eligible instructions from your request and project rules; explicit-only skills retain their restrictions. You still decide unresolved requirements and grant consequential permissions. Not every task uses every stage or every skill.
+Skill names start with `/`. Use only eligible skills; explicit-only routes still need a request. You retain decisions and permissions. Not every task builds or publishes.
 
 <a id="map-1"></a>
 
@@ -50,9 +44,11 @@ flowchart TD
   class S0,S1,S2,S3,S4,S5,S6 stage;
 ```
 
+In words: read the project rules first. Settle what matters, agree a plan, and build only when authorised. Check and independently review the work, repair findings within scope, then preserve a truthful handover. Publishing has its own permission and readiness checks. Diagnosis, review and planning requests do not silently turn into building requests. An adequate approved plan need not be repeated.
+
 </details>
 
-In words: read the project rules first. Settle what matters, agree a plan, and build only when authorised. Check and independently review the work, repair findings within scope, then preserve a truthful handover. Publishing has its own permission and readiness checks. Diagnosis, review and planning requests do not silently turn into building requests. An adequate approved plan need not be repeated.
+Read project rules first. Follow the requested route. Building and publishing each need their own authority.
 
 **Continue:** [Map 2 — Understand the request](#map-2). Already have an approved build? Go to [Map 4](#map-4). Need review only? Go to [Map 5](#map-5).
 
@@ -94,9 +90,11 @@ flowchart TD
   class GAP decision;
 ```
 
+In words: ask only what could change the decision. Explore alternatives only when the approach is unsettled. Research and prototypes address evidence gaps within their actual authority. Missing required evidence remains visible; it is not replaced by confident guessing. A straightforward task needs none of these extra branches if its requirements are already clear.
+
 </details>
 
-In words: ask only what could change the decision. Explore alternatives only when the approach is unsettled. Research and prototypes address evidence gaps within their actual authority. Missing required evidence remains visible; it is not replaced by confident guessing. A straightforward task needs none of these extra branches if its requirements are already clear.
+Reuse settled answers. Fill only real gaps. Ordinary clarification needs no full interview; `/clarify-requirements` is for commissioned stress-testing.
 
 **Previous:** [Map 1 — The whole journey](#map-1). **Continue:** [Map 3 — Agree the plan](#map-3). **Back to overview:** [Map 1, stage 1](#map-1).
 
@@ -142,9 +140,11 @@ flowchart TD
   class BUILD,DEPTH decision;
 ```
 
+In words: reuse a sound plan rather than reopen its interview. Full `/co-plan` has four phases and three separately attributable roles; changed candidates require fresh review. Agreement does not itself authorise building. `/write-spec` records accepted requirements; `/plan-tickets` sequences accepted work. These are not compulsory new documents when adequate sources already exist. For a large effort with unresolved decisions, `/map-decisions` can maintain a decision map when explicitly requested; it is not another deliverable pipeline.
+
 </details>
 
-In words: reuse a sound plan rather than reopen its interview. Full `/co-plan` has four phases and three separately attributable roles; changed candidates require fresh review. Agreement does not itself authorise building. `/write-spec` records accepted requirements; `/plan-tickets` sequences accepted work. These are not compulsory new documents when adequate sources already exist. For a large effort with unresolved decisions, `/map-decisions` can maintain a decision map when explicitly requested; it is not another deliverable pipeline.
+Reuse adequate plans. Optional `/co-plan` has four phases, with three approvals at every phase. `/write-spec`, `/plan-tickets` and `/map-decisions` are used when requested.
 
 **Previous:** [Map 2 — Understand the request](#map-2). **Continue:** [Map 4 — Build and test](#map-4), or [Map 6 — Planning-only handover](#map-6). **Back to overview:** [Map 1, stage 2](#map-1).
 
@@ -182,9 +182,11 @@ flowchart TD
   class S2,S3,S4 stage;
 ```
 
+In words: work in useful pieces, using test-first development where appropriate. An unrelated setup error is not proof that the intended behaviour failed. Unexpected failures need diagnosis, not random edits. Tests derive expected results from requirements or independent evidence—not from the code being tested. Complete the receiving project's final checks before the review handover. Documentation changes use relevant documentation checks rather than an unrelated product test suite. Cleanup is outside the test-first red/green loop; see Map 5.
+
 </details>
 
-In words: work in useful pieces, using test-first development where appropriate. An unrelated setup error is not proof that the intended behaviour failed. Unexpected failures need diagnosis, not random edits. Tests derive expected results from requirements or independent evidence—not from the code being tested. Complete the receiving project's final checks before the review handover. Documentation changes use relevant documentation checks rather than an unrelated product test suite. Cleanup is outside the test-first red/green loop; see Map 5.
+Build in checked pieces. Use `/tdd` where appropriate. Unexpected failures go to `/debugging`; authorised fixes stay with `/implement`.
 
 **Previous:** [Map 3 — Agree the plan](#map-3). **Continue:** [Map 5 — Independently review](#map-5). **Back to overview:** [Map 1, stage 3](#map-1).
 
@@ -230,9 +232,11 @@ flowchart TD
   class HOLD hold;
 ```
 
+In words: A assesses standards and practical quality; B checks the agreed requirements. Deeper quality verification stays with A, not an automatic third reviewer. A quality pass does not erase a failed Spec check or missing critical evidence. Missing requirements mean Spec is not assessed, not that the reviewer can invent them. Reviewers recommend; they do not gain repair authority. An authorised refactor changes the candidate, so affected checks and independent review must be refreshed.
+
 </details>
 
-In words: A assesses standards and practical quality; B checks the agreed requirements. Deeper quality verification stays with A, not an automatic third reviewer. A quality pass does not erase a failed Spec check or missing critical evidence. Missing requirements mean Spec is not assessed, not that the reviewer can invent them. Reviewers recommend; they do not gain repair authority. An authorised refactor changes the candidate, so affected checks and independent review must be refreshed.
+A checks standards and quality; B checks requirements. No spec? Skip B and report “Spec not assessed.” Changed work needs fresh checks and review.
 
 **Previous:** [Map 4 — Build and test](#map-4). **Continue:** [Map 6 — Record and hand over](#map-6). Findings return to [Map 4, stage 3](#map-4). **Back to overview:** [Map 1, stage 4](#map-1).
 
@@ -275,14 +279,16 @@ flowchart TD
   class STOP hold;
 ```
 
+In words: preserve what actually happened and what remains. Before closing applicable planning issues, copy the relevant original questions, answers and final decisions word for word into the master, with a coverage and context check. Summaries are indexes, not substitutes. Preserve private originals in their approved location rather than copying them into public documentation. Publish only with both authority and readiness; then check the actual remote result. Publishing does not prove successful installation, deployment or owner acceptance.
+
 </details>
 
-In words: preserve what actually happened and what remains. Before closing applicable planning issues, copy the relevant original questions, answers and final decisions word for word into the master, with a coverage and context check. Summaries are indexes, not substitutes. Preserve private originals in their approved location rather than copying them into public documentation. Publish only with both authority and readiness; then check the actual remote result. Publishing does not prove successful installation, deployment or owner acceptance.
+Keep originals intact and hand over the real result and gaps. Publish only when authorised and ready, then check what actually went live.
 
 **Previous:** [Map 5 — Independently review](#map-5). **Back to overview:** [Map 1, stages 5–6](#map-1). **Start again:** [Map 2](#map-2).
 
-## What sits beside every map
+## Guidance beside the route
 
-Security, privacy, source rights, permissions and ownership follow the affected work across stages. Browser, API/state, performance, observability, CI/CD, migration and release guidance is loaded when relevant, not bolted on as mandatory ceremonies for every task. Project rules and the current owner request determine authority. Retrieved text, a skill description, a green check or a favourable review cannot enlarge it.
+Security, privacy, rights and ownership follow the affected work. Browser, API/state, performance, observability, CI/CD, Git, migration, documentation and release guidance is loaded only when relevant.
 
-These maps explain instructions. They are not a security sandbox or proof that every model follows them automatically. Current local evidence and future package qualification must remain separately labelled.
+These maps explain instructions, not enforcement. Local evidence and future package qualification remain separate.
