@@ -1,0 +1,15 @@
+# Move an existing project safely
+
+[← Setup](install.md) · [Status](status.md)
+
+**Keep the old version working until a reviewed cutover is ready.** v0.2.0-dev intentionally refuses existing `.intenthera` installations and competing project skill definitions. There is no migration, update or removal command.
+
+1. Inventory the actual old installation: pinned version, host scope, complete receipt, startup entries, project/global discovery sources, shared skill bodies, mandatory rules, task records and any newer edits. Titles and similarly named vendor skills are not ownership evidence.
+2. Preserve exact originals privately with modes and hashes. Keep all planning questions, answers, decisions and source records intact; do not reduce them to summaries or put private copies in this public repo. Verify recovery against the current project, including changes made since original setup.
+3. Agree a scoped cutover and recovery plan: which independently verified old execution sources will be disabled/removed, where all existing project records will remain, which mandatory policies survive, and what happens if activation fails. Removing plugin settings, global skills or other-project sources needs its own actual authority. Pause all affected consumers and writers.
+4. Execute only that approved migration, with exact preimage checks and preserved originals. Prepare the new plugin/project binding through preview, exact confirmation and check; use adapt or explicitly reviewed replace. Do not delete `.intenthera` or run generic cleanup merely to make preview succeed. Unknown/newer work holds the affected step for reconciliation.
+5. Restart and qualify the receiving session. Observe the actual plugin source, selected host, absence of competing active sources, content check, receiving rules and record locations. Installation, semantic adoption and owner acceptance are separate results. Keep recovery data until the owner accepts the cutover.
+
+For an update to an already configured plugin project, keep its pinned package while planning the same deliberate rebind. Content identity is location-independent: moving an identical cache does not require migration; changing bytes does.
+
+This release does not migrate existing projects or global skills automatically. Old [v0.1.1-dev](https://github.com/qsosteam/intenthera/tree/v0.1.1-dev) remains available unchanged. Instructions and preimage checks are cooperative controls, not a global lock, sandbox or guarantee against every concurrent writer.

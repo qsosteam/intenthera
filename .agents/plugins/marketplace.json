@@ -1,0 +1,10 @@
+{
+  "name": "intenthera",
+  "interface": {"displayName": "Intenthera"},
+  "plugins": [{
+    "name": "intenthera",
+    "source": {"source": "local", "path": "./kit"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Productivity"
+  }]
+}

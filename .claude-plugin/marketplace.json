@@ -1,0 +1,6 @@
+{
+  "name": "intenthera",
+  "description": "Intenthera's shared planning, building and review workflow for Codex and Claude Code.",
+  "owner": {"name": "qsosteam"},
+  "plugins": [{"name": "intenthera", "source": "./kit", "description": "Turn intent into considered plans and carefully checked work."}]
+}

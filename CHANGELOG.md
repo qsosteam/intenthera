@@ -1,5 +1,14 @@
 # Changelog
 
+## Version 0.2.0-dev — 5 October 2026
+
+- Packaged the existing 22 workflows plus /setup-project as one native Codex/Claude Code plugin.
+- Added native catalogs, manifests, Codex explicit-only policies and namespaced Claude reviewer definitions.
+- Kept one project-setup engine; projects receive protected guidance and content/host binding, not copied skills or discovery wrappers.
+- Preserved preview confirmation, original backups, entries-last writes and refusal/recovery boundaries.
+- Added deliberate-install and preservation-first migration instructions; existing installations and old tags remain untouched.
+- Kept private tests, research, maps and review records out of the public package.
+
 ## Version 0.1.1-dev — 5 October 2026
 
 - Evaluated all 37 v1.3.1 skills and the removed merge-conflict skill individually.

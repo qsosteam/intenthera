@@ -4,19 +4,27 @@
 
 Plan clearly. Build what was agreed. Check the result. Keep the record.
 
-**Development kit for Codex and Claude Code.** Project-local skills, shared documentation and previewed setup. Not a production-certified release. [Limits →](docs/status.md)
+**A plugin for Codex and Claude Code.** One shared workflow, with separate rules and records for each project. Development release—not production certification. [Limits →](docs/status.md)
 
 ## Put it in your project
 
-1. [Download the kit](https://github.com/qsosteam/intenthera/archive/refs/tags/v0.1.1-dev.zip) and unzip it.
-2. Open your project in Codex or Claude Code.
-3. Paste this, replacing the folder path:
+1. [Download v0.2.0-dev](https://github.com/qsosteam/intenthera/archive/refs/tags/v0.2.0-dev.zip) and unzip it.
+2. [Install the plugin in your app](docs/install.md#1-install-the-plugin). You only need the app you use.
+3. Open your project, then ask:
 
-> Set up Intenthera from `/path/to/intenthera` in this project. Read its installation guide and inspect my existing rules first. Show me the preview, then ask whether to adapt or replace the selected startup instructions. Preserve my code, documents and mandatory policies. Apply only the approved preview while other sessions are paused, then check the installation.
+> Use Intenthera's /setup-project for this project. Inspect my existing rules first. Show the preview and explain adapt or replace. Preserve my code, documents and mandatory policies. Apply only the preview I approve while affected sessions are paused, then check it against the loaded plugin.
 
 **Adapt:** keep existing instructions and add the workflow. **Replace:** rebuild selected startup instructions after reviewing their policies; keep originals backed up. Neither option deletes your code or planning documents.
 
 [Setup instructions and terminal commands →](docs/install.md)
+
+```mermaid
+flowchart LR
+  A["1 · Install plugin<br/>Shared skills and tools"] --> B["2 · Set up project<br/>Your rules and records"]
+  B --> C["3 · Follow workflow<br/>Start at map 0 below"]
+```
+
+Already using the old kit? Keep it working and [review migration first](docs/migration.md). Do not install duplicate skill sources.
 
 ## Start here
 
@@ -38,9 +46,9 @@ The assistant should choose eligible skills; you keep control of unresolved deci
 
 ## What’s included?
 
-22 skills and their references, separate native Codex/Claude Code instructions, project templates, a setup script and the workflow maps. No global skill changes, hooks or forced paid APIs. Tests and private review records are not part of the download.
+22 workflow skills plus /setup-project, their references, native Codex/Claude Code adapters, Claude reviewers, project guidance, one setup engine and the workflow maps. No hooks or forced paid APIs. Tests and private review records are not part of the download.
 
-This first version has no automatic updater, uninstaller or recovery. No claim that every model follows instructions perfectly, or support for ordinary website chats.
+Updates are deliberate: a project checks the exact plugin it was set up with. No automatic migration, uninstaller or recovery. No guarantee that every model follows instructions perfectly; ordinary website chats are not supported.
 
 [Status](docs/status.md) · [Matt v1.3 adaptations](docs/matt-v1.3.md) · [Credits](docs/credits.md) · [Changelog](CHANGELOG.md)
 

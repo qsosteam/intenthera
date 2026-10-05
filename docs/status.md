@@ -2,7 +2,17 @@
 
 [← Start page](../README.md) · [Setup →](install.md)
 
-## Version 0.1.1-dev
+## Version 0.2.0-dev
+
+A native plugin with 22 existing workflow skills plus /setup-project, designed for independent use in Codex and Claude Code. Project setup copies protected guidance and a host/content binding; shared workflow bodies stay in the plugin. There are no hooks, automatic migration or plugin-settings writes from the setup engine.
+
+Project setup passed 29 checks on macOS with Python 3.14.7. The documented marketplace installation commands were exercised in Codex CLI 0.157.1 and Claude Code 2.1.289. Fresh sessions in each app loaded the actual plugin, read its workflow/startup sources and passed the receiving-project content/host check. Claude Code also created and resumed both bundled reviewers using their returned native identities.
+
+These are bounded, instructed CLI checks—not full desktop acceptance, automatic routing, semantic integration of an existing project's rules, every workflow/model, or a universal installation guarantee. Exact runtime results are recorded privately; source and native capability drift require fresh checks. Review/resumption qualification is separate from merely listing reviewer definitions. Older installations deliberately require reviewed migration.
+
+## Earlier kit releases (historical evidence)
+
+### Version 0.1.1-dev
 
 An installable development kit: 22 project-local skills, required references, Codex and Claude Code native instructions, templates and preview/apply/check setup. It is not the full production-qualified distribution.
 
