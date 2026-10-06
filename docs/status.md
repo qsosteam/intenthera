@@ -2,6 +2,14 @@
 
 [← Start page](../README.md) · [Setup →](install.md)
 
+## 0.3.0-dev — under testing
+
+Separates portable project coherence from machine-local recovery history. Adds exact reviewed migration and conservative interrupted-operation recovery, while retaining the full plugin-content binding. Narrow engine-cache tolerance uses an isolated source-only command; it is not permission to exclude arbitrary bytecode.
+
+Published here as experimental source for testing, not a production-ready or host/cloud-qualified release. Local disposable-project tests and two independent source reviews passed, including portability, older-version upgrades, interruption/recovery, preserved policies, malformed records and cache refusal. These are separate from native installation and project adoption.
+
+Fresh Codex, Claude Code and Claude cloud tests remain outstanding. No new universal or cloud support claim is made. Existing project bindings and installed plugins are not automatically migrated; however, an unpinned plugin source can load a changed version in a later session. Pin exact reviewed source and approve each project upgrade. See [cloud testing](cloud-testing.md), [migration](migration.md) and the [candidate contract](../kit/skills/setup-project/references/portable-projects.md).
+
 ## Version 0.2.2-dev
 
 Adds [section-by-section project planning](project-planning.md): discover or inspect and confirm the project, /co-plan a proportionate planning programme, then work through sections with normally three independent ready questions per batch. Preserve original answers, gap checks, full-wording masters and owner confirmation. Small changes and approved-programme resumes keep their shorter routes.
@@ -40,6 +48,6 @@ Exact preview confirmation, paused consumers, conflict refusal, preserved origin
 
 ## Not included yet
 
-Automatic updates, removal or recovery; exhaustive native planning/review qualification; a production release/support matrix. A file check does not certify runtime behaviour, semantic adoption or human security approval.
+Automatic updates, removal or automatic recovery; exhaustive native planning/review qualification; a production release/support matrix. Candidate recovery is explicit and bounded, not an automatic cleanup. A file check does not certify runtime behaviour, semantic adoption or human security approval.
 
 Private qualification tests and review evidence are intentionally not uploaded. Operational skill guidance about testing and verification remains in the kit because the workflow uses it.

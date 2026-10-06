@@ -2,6 +2,12 @@
 
 [← Start page](../README.md) · [Workflow maps →](workflow.md#map-1)
 
+**0.3.0-dev is published as source under testing, not host/cloud-qualified.** To test it, use the [candidate test guide](cloud-testing.md) and [portable setup contract](../kit/skills/setup-project/references/portable-projects.md). Do not use moving `main` as an approved upgrade or assume older-version checks certify this candidate.
+
+## Older v0.2.2-dev instructions
+
+The rest of this page describes the older tagged v0.2.2-dev download only. Its commands and limitations must not be used as the 0.3.0-dev test procedure.
+
 There are two steps: install the plugin in your app, then set up each project. You only need **Codex or Claude Code**, not both. Use the [pinned v0.2.2-dev download](https://github.com/qsosteam/intenthera/archive/refs/tags/v0.2.2-dev.zip); keep that folder intact. Do not use a moving `main` download as an approved update.
 
 Before installing, check for older Intenthera global/project skills. If present, follow [migration](migration.md) first. Never enable duplicate workflow sources as a shortcut.

@@ -12,6 +12,8 @@ Normal skills may be selected by meaning within the current task's authority. Ex
 
 Resolve each eligible selected skill separately and read its complete substantive source and required branch references. A list of names or one wrapper read is not several completed loads. Reading an explicit-only source for inspection remains distinct from executing it; recommend it to the owner when invocation authority is absent.
 
+Receiving startup uses the loaded engine's isolated `check` route. A portable pass does not require private installation history to travel to a fresh checkout; `check-installation` is separate machine-local evidence. Source drift, malformed existing records and unfinished transitions still hold dependent work. Follow /setup-project's reviewed migration/recovery contract instead of editing a binding. Local fixtures do not certify native runtime support for a new candidate.
+
 Read the live callable collaboration tool contracts. Current supported transport is:
 
 - collaboration.spawn_agent creates a fresh worker; supply task_name, the exact message, and fork_turns: "none" for a minimal independent context. Save the actual returned canonical task name. A requested task_name is only a request; reviewer_identity is the returned canonical name, not an invented UUID.

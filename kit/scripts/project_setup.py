@@ -1,30 +1,37 @@
 #!/usr/bin/env python3
 """Intenthera development setup. Preview, explicit application, read-only check.
 
-Project-local only. No updater, remover, hooks, provider calls or auto-rollback.
+Project-local previews, explicit upgrades/recovery and read-only portable checks.
+No remover, hooks, provider calls or automatic rollback.
 Pause consuming/editing sessions: file preimage checks are not a global lock.
 """
 from __future__ import annotations
 
+import sys
+
+if __name__ != '__main__' or not sys.flags.isolated:
+    sys.exit('Use python3 -I -B with the verified source script; import-based or non-isolated setup is unsupported.')
+
 import argparse
 import hashlib
+import fcntl
 import json
 import os
 from pathlib import Path, PurePosixPath
 import re
 import stat
 import subprocess
-import sys
 import uuid
 
 SOURCE = Path(__file__).resolve().parents[1]
-VERSION = '0.2.2-dev'
+VERSION = '0.3.0-dev'
 SKILLS = frozenset('setup-project delivery-workflow clarify-requirements clarify-and-record explore-options focused-research deep-technical-research prototype co-plan write-spec plan-tickets map-decisions domain-modeling module-design assess-architecture implement tdd debugging review-changes handoff writing-for-agents assess-code-quality refactor-for-clarity'.split())
 GUIDANCE = frozenset(('START_HERE.md', 'CURRENT.md', 'RECORDS.md', 'TRACKER.md'))
 EXPLICIT_ONLY = frozenset(('map-decisions', 'clarify-and-record', 'write-spec', 'plan-tickets', 'handoff', 'assess-architecture'))
 REQUIRED_RESOURCES = frozenset(('runtime/codex.md', 'runtime/claude.md', 'LICENSES/LICENSE', 'LICENSES/THIRD_PARTY_NOTICES.md', 'LICENSES/Matt-Pocock-MIT.txt', 'LICENSES/Addy-Osmani-MIT.txt', 'skills/delivery-workflow/references/project-planning.md'))
 LIMIT = 8 * 1024 * 1024
 ENTRY = {'codex': 'AGENTS.md', 'claude': 'CLAUDE.md'}
+TRANSITION = '.intenthera-transition'
 
 
 class Conflict(Exception):
@@ -76,6 +83,15 @@ class Tree:
 
     def close(self):
         os.close(self.fd)
+
+    def assert_current(self) -> None:
+        """The anchored descriptor must still name the caller's receiving path."""
+        observed = Tree(str(self.path))
+        try:
+            if observed.identity != self.identity:
+                raise Conflict('Project root moved/replaced; preserve the current files and operation.')
+        finally:
+            observed.close()
 
     def parent(self, path: str, create: bool = False):
         parts = safe_parts(path)
@@ -133,12 +149,7 @@ class Tree:
             os.close(fd)
 
     def write(self, path: str, data: bytes, mode: int, expected=None):
-        observed = Tree(str(self.path))
-        try:
-            if observed.identity != self.identity:
-                raise Conflict('Project root moved/replaced; preserve the incomplete operation.')
-        finally:
-            observed.close()
+        self.assert_current()
         fd, leaf = self.parent(path, create=True)
         temporary = '.intenthera-write-' + uuid.uuid4().hex
         try:
@@ -187,6 +198,9 @@ def checked_json(data: bytes):
         for key, value in items:
             if key in result:
                 raise Conflict('Duplicate JSON key.')
+            # Every schema field in these engine-owned records is an integer version.
+            if key == 'schema' and type(value) is not int:
+                raise Conflict('Schema must be an integer; preserve malformed records for investigation.')
             result[key] = value
         return result
     try:
@@ -228,15 +242,17 @@ def refuse_inventory_error(error: OSError) -> None:
     raise Conflict('Cannot inventory source directory: ' + str(error.filename)) from error
 
 
-def payload():
-    kit = SOURCE
+def payload(source: Path = SOURCE, version: str = VERSION):
+    kit = source
     if not kit.is_dir() or kit.is_symlink():
         raise Conflict('Plugin package missing. Use the complete pinned plugin, not a script alone.')
-    tree = Tree(str(SOURCE))
+    tree = Tree(str(source))
     files = {}
     try:
         for base, dirs, names in os.walk(kit, followlinks=False, onerror=refuse_inventory_error):
             directory = Path(base).relative_to(kit).parts
+            if directory == ('scripts','__pycache__') and (dirs or len(names)>8):
+                raise Conflict('Nested or excessive engine cache housekeeping.')
             if '.in_use' in directory and directory != ('.in_use',):
                 raise Conflict('Native cache metadata must be at the plugin root.')
             if directory and directory[0] == '.in_use' and (len(directory) != 1 or dirs):
@@ -248,6 +264,15 @@ def payload():
                 relative = (Path(base) / name).relative_to(kit).as_posix()
                 parts = safe_parts(relative)
                 top = parts[0]
+                if parts[:2] == ('scripts','__pycache__'):
+                    if len(parts)!=3 or not re.fullmatch(r'project_setup\.cpython-3[0-9]{2}(?:\.opt-[12])?\.pyc',name):
+                        raise Conflict('Unexpected engine cache path: '+relative)
+                    item=tree.snapshot(relative)
+                    if item is None or len(item['data'])>1024*1024 or item['mode']&0o111:
+                        raise Conflict('Unsafe or excessive engine cache housekeeping.')
+                    # Direct .py execution consumes source. This engine has no plugin-local
+                    # imports; caches are neither executed nor unmarshalled by this route.
+                    continue
                 if top == '.in_use':
                     validate_native_marker(tree, relative)
                     continue
@@ -261,7 +286,8 @@ def payload():
                 if item is None:
                     raise Conflict('Source disappeared during inventory: ' + relative)
                 files[relative] = item['data']
-        required = {'plugin.json', '.codex-plugin/plugin.json', '.claude-plugin/plugin.json', 'scripts/project_setup.py', 'agents/intenthera-reviewer-a.md', 'agents/intenthera-reviewer-b.md'} | {'skills/' + name + '/SKILL.md' for name in SKILLS} | {'project/' + name for name in GUIDANCE} | REQUIRED_RESOURCES | {'skills/' + name + '/agents/openai.yaml' for name in EXPLICIT_ONLY}
+        resources = REQUIRED_RESOURCES if version == VERSION or version == '0.2.2-dev' else REQUIRED_RESOURCES - {'skills/delivery-workflow/references/project-planning.md'}
+        required = {'plugin.json', '.codex-plugin/plugin.json', '.claude-plugin/plugin.json', 'scripts/project_setup.py', 'agents/intenthera-reviewer-a.md', 'agents/intenthera-reviewer-b.md'} | {'skills/' + name + '/SKILL.md' for name in SKILLS} | {'project/' + name for name in GUIDANCE} | resources | {'skills/' + name + '/agents/openai.yaml' for name in EXPLICIT_ONLY}
         if not required <= files.keys():
             raise Conflict('Incomplete runtime kit.')
         for name in EXPLICIT_ONLY:
@@ -271,7 +297,7 @@ def payload():
                 raise Conflict('Explicit-invocation policy mismatch: ' + name)
         for manifest_path in ('plugin.json', '.codex-plugin/plugin.json', '.claude-plugin/plugin.json'):
             manifest = checked_json(files[manifest_path])
-            if not isinstance(manifest, dict) or manifest.get('name') != 'intenthera' or manifest.get('version') != VERSION:
+            if not isinstance(manifest, dict) or manifest.get('name') != 'intenthera' or manifest.get('version') != version:
                 raise Conflict('Package manifest identity/version mismatch: ' + manifest_path)
         return files
     finally:
@@ -300,8 +326,8 @@ def git_private_guard(root: Tree):
         raise Conflict('Could not establish Git recovery exclusion; inspect Git access first.')
 
 
-def pointer(host: str, mode: str) -> bytes:
-    return (f'\n\n<!-- Intenthera {VERSION} -->\n'
+def pointer(host: str, mode: str, version: str = VERSION) -> bytes:
+    return (f'\n\n<!-- Intenthera {version} -->\n'
             '# Intenthera project workflow\n\n'
             'Start every new or resumed task at `.intenthera/project/START_HERE.md`.\n'
             f'This session uses the {host} adapter from the actually loaded Intenthera plugin.\n'
@@ -310,13 +336,13 @@ def pointer(host: str, mode: str) -> bytes:
             + ('Existing workflow integration is pending: inspect conflicts and obtain the owner decision before relying on conflicting routes.\n' if mode == 'adapt' else 'Before acting, read `.intenthera/project/RETAINED_POLICIES.md`; these explicitly retained mandatory project policies remain owner constraints.\n')).encode()
 
 
-def fixed_data(hosts: list[str], mode: str, retained: bytes = b''):
-    source = payload()
+def fixed_data(hosts: list[str], mode: str, retained: bytes = b'', source=None, version: str = VERSION):
+    source = payload() if source is None else source
     data = {'.intenthera/project/' + name: source['project/' + name] for name in GUIDANCE}
     if mode == 'replace':
         data['.intenthera/project/RETAINED_POLICIES.md'] = retained
     data['.intenthera/.gitignore'] = b'/private/\n/state.json\n'
-    data['.intenthera/host.json'] = encoded({'version': VERSION, 'delivery': 'plugin', 'source_sha256': source_digest(source), 'hosts': hosts, 'integration': 'pending' if mode == 'adapt' else 'owner-review-required'}) + b'\n'
+    data['.intenthera/host.json'] = encoded({'version': version, 'delivery': 'plugin', 'source_sha256': source_digest(source), 'hosts': hosts, 'integration': 'pending' if mode == 'adapt' else 'owner-review-required'}) + b'\n'
     return data
 
 
@@ -349,7 +375,8 @@ def competing_sources(root: Tree, hosts: list[str]):
                     raise Conflict('Competing reviewer definition requires reviewed migration: ' + candidate)
 
 
-def derive(root: Tree, hosts: list[str], mode: str, replacements: list[str], policy_path=None):
+def derive(root: Tree, hosts: list[str], mode: str, replacements: list[str], policy_path=None, project_id=None):
+    refuse_transition(root)
     if hosts not in (['codex'], ['claude'], ['codex', 'claude']) or mode not in ('adapt', 'replace'):
         raise Conflict('Invalid host/mode selection.')
     allowed_entries = {ENTRY[h] for h in hosts}
@@ -360,7 +387,7 @@ def derive(root: Tree, hosts: list[str], mode: str, replacements: list[str], pol
     except FileNotFoundError:
         s = None
     if s is not None:
-        raise Conflict('An existing .intenthera path requires manual review; this version does not update or resume installs.')
+        raise Conflict('An existing .intenthera path is not a first installation; preserve it and use the reviewed migration or recovery route.')
     git_private_guard(root)
     competing_sources(root, hosts)
     if (mode == 'replace') != (policy_path is not None):
@@ -375,13 +402,15 @@ def derive(root: Tree, hosts: list[str], mode: str, replacements: list[str], pol
         if old and b'<!-- Intenthera ' in old['data']:
             raise Conflict('Existing Intenthera entry pointer requires manual review: ' + entry)
         data[entry] = (old['data'] if old and mode == 'adapt' else b'') + pointer(host, mode)
+    project_id = project_id or uuid.uuid4().hex
+    data['.intenthera/project-manifest.json'] = manifest_bytes(project_id, hosts, mode, data)
     records = []
     for path in sorted(data, key=lambda p: (p in allowed_entries, p)):
         old = root.snapshot(path)
         if old and path not in allowed_entries:
             raise Conflict('Existing discovery/file collision: ' + path)
         records.append({'path': path, 'before': brief(old), 'after': {'sha256': digest(data[path]), 'mode': old['mode'] if old else 0o644}})
-    plan = {'schema': 2, 'version': VERSION, 'root': str(root.path), 'root_identity': root.identity, 'hosts': hosts, 'mode': mode, 'replace_entries': sorted(replacements), 'retained_policy': policy, 'source_sha256': source_digest(payload()), 'files': records, 'cautions': ['Pause consuming and editing sessions.', 'Integration requires owner review; installation is not semantic adoption.', 'No update/removal/automatic recovery in this development version.']}
+    plan = {'schema': 3, 'project_id': project_id, 'version': VERSION, 'root': str(root.path), 'root_identity': root.identity, 'hosts': hosts, 'mode': mode, 'replace_entries': sorted(replacements), 'retained_policy': policy, 'source_sha256': source_digest(payload()), 'files': records, 'cautions': ['Pause consuming and editing sessions.', 'Integration requires owner review; installation is not semantic adoption.']}
     return plan, data
 
 
@@ -391,169 +420,632 @@ def verify_exclusion(root: Tree):
         raise Conflict('Recovery Git exclusion could not be verified. No original bytes were saved.')
 
 
-def apply_plan(args):
-    # Saved JSON does not supply write authority: reconstruct the entire proposal.
-    raw = read_plan_file(args.plan)
-    supplied = checked_json(raw)
-    if not isinstance(supplied, dict) or set(supplied) != {'plan', 'plan_sha256'}:
-        raise Conflict('Malformed preview envelope.')
-    plan = supplied['plan']
-    if not isinstance(plan, dict) or supplied['plan_sha256'] != args.confirm or digest(encoded(plan)) != args.confirm:
-        raise Conflict('Confirmation does not match the exact preview.')
-    if plan['mode'] == 'replace' and not args.policy_reviewed:
-        raise Conflict('Replace needs --policy-reviewed after checking retained mandatory project policies.')
-    root = Tree(plan['root'], receiving=True)
-    try:
-        fresh, data = derive(root, plan['hosts'], plan['mode'], plan['replace_entries'], (plan.get('retained_policy') or {}).get('path'))
-        if fresh != plan:
-            raise Conflict('Preview is stale: source, root or target files changed. Make a fresh preview.')
-        # Exclusive directory creation serializes this one-shot setup. It does not
-        # exclude other editors or make this multi-file operation atomic.
-        os.mkdir('.intenthera', 0o755, dir_fd=root.fd)
-        os.fsync(root.fd)
-        root.write('.intenthera/.gitignore', data['.intenthera/.gitignore'], 0o644)
-        verify_exclusion(root)
-        parent, leaf = root.parent('.intenthera/private')
+def private_json(root: Tree, path: str) -> dict | None:
+    item = root.snapshot(path)
+    if item is None:
+        return None
+    if item['mode'] != 0o600:
+        raise Conflict('Private record permissions changed: ' + path)
+    value = checked_json(item['data'])
+    if not isinstance(value, dict):
+        raise Conflict('Malformed private record: ' + path)
+    return value
+
+
+def local_history(root: Tree) -> str:
+    """Completed records may be historical; incomplete/ambiguous ones never pass."""
+    state = private_json(root, '.intenthera/state.json')
+    operation = private_json(root, '.intenthera/private/operation.json')
+    if state is None and operation is None:
+        return 'unavailable'
+    if state is None or operation is None:
+        raise Conflict('Incomplete local history; preserve records and reconcile before continuing.')
+    if operation.get('schema') == 1:
+        expected = {'schema', 'operation', 'root_identity', 'preview_sha256', 'state'}
+        if set(operation) != expected or operation['state'] != 'complete' or set(state)!={'schema','status','version','plan_sha256','plan'} or state.get('schema') != 1 or state.get('status') != 'complete' or operation['preview_sha256'] != state.get('plan_sha256') or not isinstance(state['plan'],dict) or digest(encoded(state['plan']))!=state['plan_sha256']:
+            raise Conflict('Incomplete or inconsistent legacy local operation.')
+        recorded_root = state['plan'].get('root')
+    elif operation.get('schema') == 2:
+        if set(operation) != {'schema', 'operation', 'root_identity', 'root', 'preview_sha256', 'state'} or operation['state'] != 'complete' or state != {'schema': 2, 'operation': operation['operation'], 'preview_sha256': operation['preview_sha256'], 'status': 'complete'}:
+            raise Conflict('Incomplete or inconsistent active local operation; use reviewed recovery.')
+        generation = '.intenthera/private/operations/' + checked_token(operation['operation'])
+        receipt = private_json(root, generation + '/receipt.json')
+        if receipt != operation:
+            raise Conflict('Local operation receipt differs; preserve and reconcile.')
+        recorded_root = operation['root']
+    else:
+        raise Conflict('Unknown local operation schema.')
+    checked_token(operation['operation'])
+    if not valid_sha(operation['preview_sha256']) or not valid_identity(operation['root_identity']) or not valid_recorded_root(recorded_root):
+        raise Conflict('Invalid local operation binding.')
+    return 'available' if operation['root_identity'] == root.identity and recorded_root == str(root.path) else 'historical at another location'
+
+
+def valid_recorded_root(value: object) -> bool:
+    # Historical locations need not exist, but malformed bindings never confer authority.
+    return isinstance(value, str) and PurePosixPath(value).is_absolute() and '..' not in PurePosixPath(value).parts and not any(ord(c) < 32 or ord(c) == 127 for c in value)
+
+
+def valid_sha(value: object) -> bool:
+    return isinstance(value, str) and re.fullmatch(r'[0-9a-f]{64}', value) is not None
+
+
+def valid_identity(value: object) -> bool:
+    return isinstance(value, list) and len(value) == 2 and all(type(x) is int and x >= 0 for x in value)
+
+
+def checked_token(value: str) -> str:
+    if not isinstance(value, str) or not re.fullmatch(r'[0-9a-f]{32}', value):
+        raise Conflict('Malformed operation/project identifier.')
+    return value
+
+
+def bind_local_baseline(root: Tree, plan: dict, data: dict[str, bytes]) -> dict:
+    plan['local_before'] = {p: brief(root.snapshot(p)) for p in ('.intenthera/state.json', '.intenthera/private/operation.json')}
+    plan['review'] = []
+    review_paths = (set(ENTRY.values()) | {'.intenthera/project/RETAINED_POLICIES.md', '.intenthera/host.json'}
+                    | {'.intenthera/project/' + name for name in GUIDANCE})
+    for path in sorted(set(data) & review_paths):
+        before = root.snapshot(path)
+        plan['review'].append({'path':path,'before':before['data'].decode('utf-8') if before else None,'after':data[path].decode('utf-8')})
+    return plan
+
+
+def derive_migration(root: Tree, hosts=None, previous_plugin=None, adopt_current=False, project_id=None):
+    refuse_transition(root)
+    history = local_history(root)
+    git_private_guard(root)
+    verify_exclusion(root)
+    saved = root.snapshot('.intenthera/host.json')
+    if saved is None:
+        raise Conflict('Missing existing host binding; manual review required.')
+    binding = checked_json(saved['data'])
+    if not isinstance(binding, dict) or set(binding) != {'version', 'delivery', 'source_sha256', 'hosts', 'integration'} or binding['delivery'] != 'plugin' or not valid_sha(binding['source_sha256']):
+        raise Conflict('Malformed or unsupported old host binding.')
+    version = binding['version']
+    if version not in ('0.2.0-dev', '0.2.1-dev', '0.2.2-dev', VERSION):
+        raise Conflict('Unsupported previous plugin version.')
+    old_hosts = binding['hosts']
+    if old_hosts not in (['codex'], ['claude'], ['codex', 'claude']):
+        raise Conflict('Invalid previous host configuration.')
+    mode = {'pending': 'adapt', 'owner-review-required': 'replace'}.get(binding['integration'])
+    if mode is None:
+        raise Conflict('Unknown integration state; preserve the actual owner decision separately.')
+    hosts = hosts or old_hosts
+    if hosts not in (['codex'], ['claude'], ['codex', 'claude']):
+        raise Conflict('Invalid target host selection.')
+    competing_sources(root, sorted(set(old_hosts + hosts)))
+    retained = b''
+    if mode == 'replace':
+        policies = root.snapshot('.intenthera/project/RETAINED_POLICIES.md')
+        if policies is None:
+            raise Conflict('Mandatory retained policies missing; owner review required.')
+        retained = policies['data']; retained.decode('utf-8')
+    old_source = None
+    if previous_plugin:
+        old_source = payload(Path(previous_plugin), version)
+    elif version == VERSION and binding['source_sha256'] == source_digest(payload()):
+        old_source = payload()
+    if old_source is None and not adopt_current:
+        raise Conflict('Provide --previous-plugin with the pinned old kit, or explicitly preview --adopt-current without historical proof.')
+    if old_source is not None and source_digest(old_source) != binding['source_sha256']:
+        raise Conflict('Previous plugin does not match the complete old binding.')
+    old_manifest = root.snapshot('.intenthera/project-manifest.json')
+    project_id = project_id or uuid.uuid4().hex
+    if old_manifest is not None:
+        value = checked_json(old_manifest['data'])
+        if not isinstance(value, dict) or set(value) != {'schema','project_id','version','source_sha256','hosts','mode','custom_entry_sha256','files'} or value['schema'] != 1 or value['version'] != version or value['source_sha256'] != binding['source_sha256'] or value['hosts'] != old_hosts or value['mode'] != mode:
+            raise Conflict('Malformed/inconsistent previous portable manifest.')
+        project_id = checked_token(value['project_id'])
+        # Only project-controlled policy/entry deviations enter this diagnostic preview.
+        permitted = {ENTRY[h] for h in old_hosts} | ({'.intenthera/project/RETAINED_POLICIES.md'} if mode == 'replace' else set())
+        expected_paths = set(fixed_data(old_hosts, mode, retained)) | {ENTRY[h] for h in old_hosts}
+        if not isinstance(value['files'], dict) or set(value['files']) != expected_paths or not isinstance(value['custom_entry_sha256'],dict) or set(value['custom_entry_sha256']) != set(old_hosts) or any(not valid_sha(x) for x in [*value['files'].values(),*value['custom_entry_sha256'].values()]):
+            raise Conflict('Malformed previous protected-path contract.')
+        for path, sha in value['files'].items():
+            current = root.snapshot(path)
+            if current is None or (current['sha256'] != sha and path not in permitted):
+                raise Conflict('Unrelated protected file drift; reconcile before migration: ' + path)
+    if old_source is not None:
+        for path, data in fixed_data(old_hosts, mode, retained, old_source, version).items():
+            if path == '.intenthera/project/RETAINED_POLICIES.md':
+                continue
+            current = root.snapshot(path)
+            if current is None or current['data'] != data:
+                raise Conflict('Old guides/binding differ from the verified previous source: ' + path)
+    historical_proof = 'current-baseline adoption; historical proof unavailable'
+    if old_source is not None and history!='unavailable':
+        state=private_json(root,'.intenthera/state.json')
+        if state['schema']==1:
+            verify_legacy_history(root,binding,old_source)
+            historical_proof='verified legacy source/installation contract; current deviations explicitly reviewed'
+        else:
+            # Portable history is validated structurally above; migration never fabricates
+            # a historic source/backup check when the strict local engine was not exercised.
+            historical_proof='previous source matched; current baseline adoption with preserved local records'
+    custom = {}
+    for selected in old_hosts:
+        item = root.snapshot(ENTRY[selected]); suffix = pointer(selected, mode, version)
+        if item is None or not item['data'].endswith(suffix) or item['data'].count(b'<!-- Intenthera ') != 1:
+            raise Conflict('Ambiguous/changed previous pointer; manual policy review required: ' + ENTRY[selected])
+        custom[selected] = item['data'][:-len(suffix)]
+    data = fixed_data(hosts, mode, retained)
+    for selected in hosts:
+        if selected not in custom:
+            item = root.snapshot(ENTRY[selected])
+            if item and b'<!-- Intenthera ' in item['data']:
+                raise Conflict('Unenrolled host has a competing pointer; manual review required.')
+            custom[selected] = item['data'] if item else b''
+        data[ENTRY[selected]] = custom[selected] + pointer(selected, mode)
+    data['.intenthera/project-manifest.json'] = manifest_bytes(project_id, hosts, mode, data)
+    for removed in set(old_hosts) - set(hosts):
+        data[ENTRY[removed]] = custom[removed]
+    records = [{'path':p, 'before':brief(root.snapshot(p)), 'after':{'sha256':digest(b),'mode':(root.snapshot(p) or {'mode':0o644})['mode']}} for p,b in sorted(data.items())]
+    plan = {'schema':3,'project_id':project_id,'version':VERSION,'root':str(root.path),'root_identity':root.identity,'hosts':hosts,'mode':mode,'replace_entries':[],'retained_policy':None,'source_sha256':source_digest(payload()),'files':records,
+            'cautions':['Pause affected sessions/editors. Review complete current/custom rules and all target changes.','Integration remains separately owner-reviewed. Missing originals cannot be recreated.'],
+            'migration':{'old_hosts':old_hosts,'previous_plugin':previous_plugin,'adopt_current':adopt_current,'old_binding_sha256':saved['sha256'],'history':history,'provenance':historical_proof,'unverified_previous_source':old_source is None}}
+    if old_source is None:
+        plan['cautions'].append('Old guide bodies cannot be verified. Review every current/proposed guide and reconcile all custom or mandatory rules before baseline approval; --baseline-reviewed asserts that reconciliation, not historical proof.')
+    return bind_local_baseline(root, plan, data), data
+
+
+def verify_legacy_history(root: Tree, binding: dict, source: dict[str,bytes]) -> None:
+    """Validate preserved schema-1/plan-2 evidence against its own pinned source."""
+    state=private_json(root,'.intenthera/state.json');op=private_json(root,'.intenthera/private/operation.json')
+    plan=state['plan']
+    keys={'schema','version','root','root_identity','hosts','mode','replace_entries','retained_policy','source_sha256','files','cautions'}
+    if set(plan)!=keys or plan['schema']!=2 or plan['version']!=binding['version'] or state['version']!=binding['version'] or plan['source_sha256']!=binding['source_sha256'] or plan['hosts']!=binding['hosts'] or plan['root_identity']!=op['root_identity'] or not isinstance(plan['root'],str) or not Path(plan['root']).is_absolute():
+        raise Conflict('Legacy installation/source identity differs; preserve for reconciliation.')
+    if plan['mode'] not in ('adapt','replace') or plan['mode']!=('adapt' if binding['integration']=='pending' else 'replace'):
+        raise Conflict('Legacy mode/mandatory policy conflict.')
+    retained=b''
+    if plan['mode']=='replace':
+        policy=plan['retained_policy'];backup=root.snapshot('.intenthera/private/retained-policy.bin')
+        if not isinstance(policy,dict) or set(policy)!={'path','sha256','mode'} or backup is None or backup['mode']!=0o600 or backup['sha256']!=policy['sha256']:
+            raise Conflict('Legacy retained-policy original missing/changed.')
+        retained=backup['data']
+    elif plan['retained_policy'] is not None:
+        raise Conflict('Legacy adapt mode nominates unexpected retained policy.')
+    expected=fixed_data(plan['hosts'],plan['mode'],retained,source,plan['version'])
+    paths=set(expected)|{ENTRY[h] for h in plan['hosts']}
+    rows=plan['files']
+    if not isinstance(rows,list) or len(rows)!=len(paths) or {x.get('path') for x in rows if isinstance(x,dict)}!=paths:
+        raise Conflict('Legacy receipt changes bounded protected paths.')
+    for index,row in enumerate(rows):
+        if set(row)!={'path','before','after'}:raise Conflict('Malformed legacy row.')
+        path=row['path'];safe_parts(path);mode=0o644
+        for snapshot in (row['before'],row['after']):
+            if snapshot is not None and (not isinstance(snapshot,dict) or set(snapshot)!={'sha256','mode'} or not valid_sha(snapshot['sha256']) or type(snapshot['mode']) is not int or not 0<=snapshot['mode']<=0o777):
+                raise Conflict('Malformed legacy snapshot.')
+        if path in ENTRY.values():
+            original=b''
+            if row['before'] is not None:
+                backup=root.snapshot(f'.intenthera/private/original-{index:04d}.bin')
+                if backup is None or backup['mode']!=0o600 or backup['sha256']!=row['before']['sha256']:
+                    raise Conflict('Legacy original missing/changed.')
+                original=backup['data'] if plan['mode']=='adapt' else b'';mode=row['before']['mode']
+            selected=next(h for h,p in ENTRY.items() if p==path)
+            expected[path]=original+pointer(selected,plan['mode'],plan['version'])
+        if row['after']!={'sha256':digest(expected[path]),'mode':mode}:
+            raise Conflict('Legacy receipt differs from independently derived source contract: '+path)
+
+
+class Transition:
+    """One conforming local mutator; does not lock editors or the entire machine."""
+    def __init__(self, root: Tree, operation: str | None = None):
+        self.root = root; self.lock = None; self.fd = None
+        if operation is None:
+            os.mkdir(TRANSITION, 0o700, dir_fd=root.fd)
+            os.fsync(root.fd)
+        self.fd = os.open(TRANSITION, os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW, dir_fd=root.fd)
+        info = os.fstat(self.fd)
+        if stat.S_IMODE(info.st_mode) != 0o700 or info.st_uid != os.geteuid():
+            self.close(); raise Conflict('Unsafe transition directory owner/mode.')
+        self.identity = (info.st_dev, info.st_ino)
         try:
-            os.mkdir(leaf, 0o700, dir_fd=parent)
-            os.fsync(parent)
-        finally:
-            os.close(parent)
-        operation = {'schema': 1, 'operation': uuid.uuid4().hex, 'root_identity': root.identity, 'preview_sha256': args.confirm, 'state': 'incomplete'}
-        operation_bytes = encoded(operation) + b'\n'
-        root.write('.intenthera/private/operation.json', operation_bytes, 0o600)
-        if plan['mode'] == 'replace':
-            root.write('.intenthera/private/retained-policy.bin', data['.intenthera/project/RETAINED_POLICIES.md'], 0o600)
-        journal = '.intenthera/private/journal.jsonl'
-        journal_bytes = b''
-        journal_before = None
-        def record(event):
-            nonlocal journal_bytes, journal_before
-            journal_bytes += encoded(event) + b'\n'
-            root.write(journal, journal_bytes, 0o600, journal_before)
-            journal_before = {'sha256': digest(journal_bytes), 'mode': 0o600}
-        record({'event': 'prepared', 'plan': plan})
-        for index, item in enumerate(plan['files']):
-            path = item['path']
-            if path in ENTRY.values():
-                for core_item in plan['files']:
-                    if core_item['path'] not in ENTRY.values() and brief(root.snapshot(core_item['path'])) != core_item['after']:
-                        raise Conflict('Core readback failed before entry activation: ' + core_item['path'])
-            before = root.snapshot(path)
-            if path == '.intenthera/.gitignore':
-                if brief(before) != item['after']:
-                    raise Conflict('Recovery exclusion changed.')
-                continue
-            if brief(before) != item['before']:
-                raise Conflict('Preimage changed before backup/write: ' + path)
-            backup = None
-            if before is not None:
-                backup = f'.intenthera/private/original-{index:04d}.bin'
-                root.write(backup, before['data'], 0o600)
-                if root.snapshot(backup)['sha256'] != before['sha256']:
-                    raise Conflict('Original backup failed verification: ' + path)
-            record({'event': 'attempt', 'path': path, 'before': item['before'], 'after': item['after'], 'backup': backup})
-            root.write(path, data[path], item['after']['mode'], item['before'])
-            record({'event': 'written', 'path': path})
-            # Entries are last. All installed core/wrappers must be coherent first.
-            if path not in ENTRY.values():
-                continue
-        for item in plan['files']:
-            if brief(root.snapshot(item['path'])) != item['after']:
-                raise Conflict('Final installed readback differs: ' + item['path'])
-        state = {'schema': 1, 'status': 'complete', 'version': VERSION, 'plan_sha256': args.confirm, 'plan': plan}
-        record({'event': 'readback-complete'})
-        root.write('.intenthera/state.json', encoded(state) + b'\n', 0o600)
-        operation['state'] = 'complete'
-        root.write('.intenthera/private/operation.json', encoded(operation) + b'\n', 0o600, {'sha256': digest(operation_bytes), 'mode': 0o600})
-        print(json.dumps({'files': 'installed and read back', 'integration': 'owner review required', 'runtime': 'not certified by file check', 'project': str(root.path)}, indent=2))
+            flags = os.O_RDWR|os.O_NOFOLLOW|os.O_NONBLOCK
+            if operation is None: flags |= os.O_CREAT|os.O_EXCL
+            self.lock = os.open('lock', flags, 0o600, dir_fd=self.fd)
+            info = os.fstat(self.lock)
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size != 0 or stat.S_IMODE(info.st_mode) != 0o600 or info.st_uid != os.geteuid():
+                raise Conflict('Unsafe transition lock; preserve for manual review.')
+            fcntl.flock(self.lock, fcntl.LOCK_EX|fcntl.LOCK_NB)
+            self.lock_identity = (info.st_dev, info.st_ino)
+            if operation is None:
+                operation = uuid.uuid4().hex
+                root.write(TRANSITION+'/claim.json',encoded({'schema':1,'operation':operation})+b'\n',0o600)
+            self.operation = checked_token(operation)
+            self.claim = root.snapshot(TRANSITION+'/claim.json')
+            self.assert_owned()
+        except BaseException:
+            self.close(); raise
+
+    def assert_owned(self) -> None:
+        self.root.assert_current()
+        actual = os.stat(TRANSITION,dir_fd=self.root.fd,follow_symlinks=False)
+        lock = os.stat('lock',dir_fd=self.fd,follow_symlinks=False)
+        if (actual.st_dev,actual.st_ino) != self.identity or (lock.st_dev,lock.st_ino) != self.lock_identity or self.root.snapshot(TRANSITION+'/claim.json') != self.claim or checked_json(self.claim['data']) != {'schema':1,'operation':self.operation}:
+            raise Conflict('Transition ownership changed; preserve incomplete operation.')
+
+    def write(self, path: str, data: bytes, mode: int, expected=None) -> None:
+        """Check ownership around private and managed writes, not just activation."""
+        self.assert_owned()
+        self.root.write(path, data, mode, expected)
+        self.assert_owned()
+
+    def finish(self) -> None:
+        self.assert_owned()
+        if set(os.listdir(self.fd)) != {'lock','claim.json'}:
+            raise Conflict('Unexpected transition contents; preserve for review.')
+        os.unlink('claim.json',dir_fd=self.fd);os.fsync(self.fd)
+        os.unlink('lock',dir_fd=self.fd);os.fsync(self.fd)
+        os.rmdir(TRANSITION,dir_fd=self.root.fd);os.fsync(self.root.fd)
+
+    def close(self) -> None:
+        if self.lock is not None: os.close(self.lock); self.lock = None
+        if self.fd is not None: os.close(self.fd); self.fd = None
+
+
+def validate_plan(plan: dict) -> None:
+    required = {'schema','project_id','version','root','root_identity','hosts','mode','replace_entries','retained_policy','source_sha256','files','cautions','local_before','review'}
+    if not isinstance(plan,dict) or set(plan) not in (required,required|{'migration'}) or plan['schema']!=3 or plan['version']!=VERSION or plan['source_sha256']!=source_digest(payload()) or not valid_identity(plan['root_identity']):
+        raise Conflict('Unknown/stale preview schema/source.')
+    checked_token(plan['project_id'])
+    if plan['hosts'] not in (['codex'],['claude'],['codex','claude']) or plan['mode'] not in ('adapt','replace'):
+        raise Conflict('Invalid preview host/mode.')
+    allowed = set(fixed_data(plan['hosts'],plan['mode'])) | {'.intenthera/project-manifest.json'} | {ENTRY[h] for h in plan['hosts']}
+    if 'migration' in plan:
+        old = plan['migration']
+        if not isinstance(old,dict) or set(old)!={'old_hosts','previous_plugin','adopt_current','old_binding_sha256','history','provenance','unverified_previous_source'} or old['old_hosts'] not in (['codex'],['claude'],['codex','claude']) or type(old['adopt_current']) is not bool or type(old['unverified_previous_source']) is not bool or not valid_sha(old['old_binding_sha256']):
+            raise Conflict('Malformed migration contract.')
+        allowed |= {ENTRY[h] for h in old['old_hosts']}
+    rows=plan['files']
+    if not isinstance(rows,list) or len(rows)!=len(allowed) or {x.get('path') for x in rows if isinstance(x,dict)}!=allowed:
+        raise Conflict('Preview changes bounded managed paths.')
+    if not isinstance(plan['local_before'],dict) or set(plan['local_before'])!={'.intenthera/state.json','.intenthera/private/operation.json'}:
+        raise Conflict('Malformed private baseline.')
+    for row in rows:
+        if set(row)!={'path','before','after'}: raise Conflict('Malformed file row.')
+        safe_parts(row['path'])
+    for item in [*(x['before'] for x in rows),*(x['after'] for x in rows),*plan['local_before'].values()]:
+        if item is not None and (not isinstance(item,dict) or set(item)!={'sha256','mode'} or not valid_sha(item['sha256']) or type(item['mode']) is not int or not 0<=item['mode']<=0o777):
+            raise Conflict('Malformed snapshot contract.')
+    if any(x['after'] is None for x in rows):raise Conflict('Missing target snapshot.')
+
+
+def apply_plan(args) -> None:
+    supplied=checked_json(read_plan_file(args.plan))
+    if not isinstance(supplied,dict) or set(supplied)!={'plan','plan_sha256'} or supplied['plan_sha256']!=args.confirm or digest(encoded(supplied['plan']))!=args.confirm:
+        raise Conflict('Confirmation does not match exact preview.')
+    plan=supplied['plan'];validate_plan(plan)
+    migrating='migration' in plan
+    if migrating != (args.command=='migrate-apply'):
+        raise Conflict('Use the apply command matching the preview type.')
+    if migrating and plan['migration']['unverified_previous_source'] and not args.baseline_reviewed:
+        raise Conflict('Unverified old guides require --baseline-reviewed after owner reconciliation of all current/proposed mandatory rules. Historical proof remains unavailable.')
+    if plan['mode']=='replace' and not args.policy_reviewed:
+        raise Conflict('Replace needs --policy-reviewed after retaining mandatory rules.')
+    root=Tree(plan['root'],receiving=True)
+    claim=None
+    try:
+        refuse_transition(root)
+        if migrating:
+            old=plan['migration'];fresh,data=derive_migration(root,plan['hosts'],old['previous_plugin'],old['adopt_current'],plan['project_id'])
+        else:
+            fresh,data=derive(root,plan['hosts'],plan['mode'],plan['replace_entries'],(plan['retained_policy'] or {}).get('path'),plan['project_id']);bind_local_baseline(root,fresh,data)
+        if fresh!=plan:
+            raise Conflict('Preview is stale: source/root/current files changed; make a fresh preview.')
+        claim=Transition(root)
+        # Creation of the safe marker precedes every project/private write.
+        git_private_guard(root)
+        claim.assert_owned()
+        if not migrating:
+            os.mkdir('.intenthera',0o755,dir_fd=root.fd);os.fsync(root.fd)
+            claim.write('.intenthera/.gitignore',data['.intenthera/.gitignore'],0o644)
+        verify_exclusion(root)
+        claim.assert_owned()
+        generation='.intenthera/private/operations/'+claim.operation
+        claim.write(generation+'/plan.json',encoded(supplied)+b'\n',0o600)
+        for index,row in enumerate(plan['files']):
+            before=root.snapshot(row['path'])
+            initial_ignore=not migrating and row['path']=='.intenthera/.gitignore'
+            if brief(before)!=(row['after'] if initial_ignore else row['before']):
+                raise Conflict('Preimage changed before staging: '+row['path'])
+            if row['before'] is not None:
+                claim.write(generation+f'/original-{index:04d}.bin',before['data'],0o600)
+            claim.write(generation+f'/target-{index:04d}.bin',data[row['path']],0o600)
+        for name,before in plan['local_before'].items():
+            current=root.snapshot(name)
+            if brief(current)!=before:raise Conflict('Local history changed before backup.')
+            if current:claim.write(generation+'/'+('previous-state.bin' if name.endswith('state.json') else 'previous-operation.bin'),current['data'],0o600)
+        execute_transition(root,claim,plan,generation,initial=not migrating)
+        print(json.dumps({'files':'installed and read back','integration':'owner review required','runtime':'not certified','version':VERSION},indent=2))
     finally:
+        if claim:claim.close()
         root.close()
 
 
-def validate_record_paths(plan):
-    if not isinstance(plan, dict) or set(plan) != {'schema', 'version', 'root', 'root_identity', 'hosts', 'mode', 'replace_entries', 'retained_policy', 'source_sha256', 'files', 'cautions'} or plan.get('schema') != 2 or plan.get('version') != VERSION:
-        raise Conflict('Unknown installation record; preserve it and reconcile manually.')
-    hosts = plan.get('hosts')
-    if hosts not in (['codex'], ['claude'], ['codex', 'claude']):
-        raise Conflict('Invalid installed host record.')
-    if plan.get('mode') not in ('adapt', 'replace'):
-        raise Conflict('Invalid installed mode.')
-    policy = plan.get('retained_policy')
-    if plan['mode'] == 'replace':
-        if not isinstance(policy, dict) or set(policy) != {'path', 'sha256', 'mode'} or not isinstance(policy['path'], str) or not Path(policy['path']).is_absolute() or not re.fullmatch(r'[0-9a-f]{64}', str(policy['sha256'])) or type(policy['mode']) is not int or not 0 <= policy['mode'] <= 0o777:
-            raise Conflict('Malformed retained-policy record.')
-    elif policy is not None:
-        raise Conflict('Adapt record must not nominate retained policy.')
-    allowed = set(fixed_data(hosts, plan['mode'])) | {ENTRY[h] for h in hosts}
-    records = plan.get('files')
-    if not isinstance(records, list) or len(records) != len(allowed) or {x.get('path') for x in records if isinstance(x, dict)} != allowed:
-        raise Conflict('Installation record changes the bounded managed paths. No mutation is permitted.')
-    for item in records:
-        safe_parts(item['path'])
-        if set(item) != {'path', 'before', 'after'} or not isinstance(item['after'], dict) or set(item['after']) != {'sha256', 'mode'} or not re.fullmatch(r'[0-9a-f]{64}', str(item['after']['sha256'])) or type(item['after']['mode']) is not int or not 0 <= item['after']['mode'] <= 0o777:
-            raise Conflict('Malformed file record.')
-    return records
+def validate_journal(data: bytes, plan: dict, operation: str) -> None:
+    """Every existing event must belong to this exact known generation/plan."""
+    if not data or not data.endswith(b'\n'):
+        raise Conflict('Malformed local journal; preserve for reconciliation.')
+    paths = {row['path'] for row in plan['files']}
+    for line in data.splitlines():
+        event = checked_json(line)
+        if not isinstance(event, dict):
+            raise Conflict('Malformed local journal event.')
+        kind = event.get('event')
+        if kind in ('prepared', 'recovery-started'):
+            expected = {'event': kind, 'operation': operation}
+        elif kind in ('readback-complete', 'complete'):
+            expected = {'event': kind}
+        elif kind == 'written' and event.get('path') in paths:
+            expected = {'event': kind, 'path': event['path']}
+        elif kind == 'attempt' and type(event.get('index')) is int and 0 <= event['index'] < len(plan['files']):
+            row = plan['files'][event['index']]
+            expected = {'event': kind, 'path': row['path'], 'before': row['before'], 'after': row['after'], 'index': event['index']}
+        else:
+            raise Conflict('Unknown local journal event; manual reconciliation required.')
+        if event != expected:
+            raise Conflict('Journal event differs from the exact generation/plan.')
 
 
-def check_project(path: str, host: str | None = None):
+def execute_transition(root: Tree, claim: Transition, plan: dict, generation: str, initial=False, recovering=False) -> None:
+    validate_plan(plan);claim.assert_owned()
+    operation={'schema':2,'operation':claim.operation,'root':str(root.path),'root_identity':root.identity,'preview_sha256':digest(encoded(plan)),'state':'incomplete'}
+    journal=generation+'/journal.jsonl'
+    current=root.snapshot(journal); journal_bytes=current['data'] if current else b''
+    if current is not None:
+        if current['mode']!=0o600:
+            raise Conflict('Malformed local journal; preserve for reconciliation.')
+        validate_journal(journal_bytes, plan, claim.operation)
+    def event(value):
+        nonlocal journal_bytes
+        before=brief(root.snapshot(journal));journal_bytes+=encoded(value)+b'\n';claim.write(journal,journal_bytes,0o600,before)
+    event({'event':'recovery-started' if recovering else 'prepared','operation':claim.operation})
+    index_path='.intenthera/private/operation.json'
+    index=root.snapshot(index_path)
+    owned_complete=dict(operation,state='complete')
+    if brief(index)!=plan['local_before'][index_path] and (not recovering or index is None or checked_json(index['data']) not in (operation,owned_complete)):
+        raise Conflict('Intervening local operation change; preserve work.')
+    claim.write(index_path,encoded(operation)+b'\n',0o600,brief(index))
+    # Entries follow core files; the manifest activates last. Claim remains until receipts complete.
+    order=sorted(enumerate(plan['files']),key=lambda x:(x[1]['path']=='.intenthera/project-manifest.json',x[1]['path'] in ENTRY.values(),x[1]['path']))
+    for index,row in order:
+        claim.assert_owned()
+        target=root.snapshot(generation+f'/target-{index:04d}.bin')
+        if target is None or target['mode']!=0o600 or target['sha256']!=row['after']['sha256']:
+            raise Conflict('Staged target missing/changed; manual reconciliation required.')
+        if row['before'] is not None:
+            backup=root.snapshot(generation+f'/original-{index:04d}.bin')
+            if backup is None or backup['mode']!=0o600 or backup['sha256']!=row['before']['sha256']:
+                raise Conflict('Original backup missing/changed; preserve records.')
+        current=root.snapshot(row['path'])
+        already=brief(current)==row['after']
+        if already and (recovering or (initial and row['path']=='.intenthera/.gitignore') or row['before']==row['after']):continue
+        if brief(current)!=row['before']:
+            raise Conflict('Intervening file change; preserve work: '+row['path'])
+        event({'event':'attempt','path':row['path'],'before':row['before'],'after':row['after'],'index':index})
+        claim.write(row['path'],target['data'],row['after']['mode'],row['before'])
+        event({'event':'written','path':row['path']})
+    for row in plan['files']:
+        if brief(root.snapshot(row['path']))!=row['after']:raise Conflict('Final readback differs: '+row['path'])
+    # Independent source contract reconstruction still applies, not only staged hashes.
+    portable_configuration(root,plan['hosts'][0])
+    claim.assert_owned();event({'event':'readback-complete'})
+    operation['state']='complete'
+    receipt=root.snapshot(generation+'/receipt.json')
+    if receipt is not None and (not recovering or receipt['mode']!=0o600 or checked_json(receipt['data'])!=operation):
+        raise Conflict('Unexpected completed generation receipt; preserve it.')
+    claim.write(generation+'/receipt.json',encoded(operation)+b'\n',0o600,brief(receipt))
+    claim.write(index_path,encoded(operation)+b'\n',0o600,{'sha256':digest(encoded(dict(operation,state='incomplete'))+b'\n'),'mode':0o600})
+    state={'schema':2,'operation':claim.operation,'preview_sha256':operation['preview_sha256'],'status':'complete'}
+    current_state=root.snapshot('.intenthera/state.json')
+    if brief(current_state)!=plan['local_before']['.intenthera/state.json'] and (not recovering or current_state is None or checked_json(current_state['data'])!=state):
+        raise Conflict('Intervening local state change; preserve it.')
+    claim.write('.intenthera/state.json',encoded(state)+b'\n',0o600,brief(current_state))
+    claim.assert_owned();event({'event':'complete'});claim.finish()
+
+
+def check_installation(path: str, host: str | None = None) -> None:
+    root=Tree(path,receiving=True)
+    try:
+        refuse_transition(root);portable_configuration(root,host)
+        if local_history(root)!='available':raise Conflict('Local recovery history unavailable or belongs to another location.')
+        op=private_json(root,'.intenthera/private/operation.json')
+        if op['schema']!=2 or op['root']!=str(root.path):raise Conflict('Use the original pinned legacy engine for its historical local receipt.')
+        generation='.intenthera/private/operations/'+checked_token(op['operation'])
+        envelope=private_json(root,generation+'/plan.json')
+        if envelope is None or set(envelope)!={'plan','plan_sha256'} or envelope['plan_sha256']!=op['preview_sha256'] or digest(encoded(envelope['plan']))!=op['preview_sha256']:raise Conflict('Local plan/receipt binding differs.')
+        plan=envelope['plan'];validate_plan(plan)
+        if plan['root_identity']!=root.identity or plan['root']!=str(root.path):raise Conflict('Local installation identity changed.')
+        for index,row in enumerate(plan['files']):
+            if brief(root.snapshot(row['path']))!=row['after']:raise Conflict('Installed file differs from exact local plan: '+row['path'])
+            target=root.snapshot(generation+f'/target-{index:04d}.bin')
+            if target is None or target['mode']!=0o600 or target['sha256']!=row['after']['sha256']:raise Conflict('Staged target/receipt changed.')
+            if row['before'] is not None:
+                backup=root.snapshot(generation+f'/original-{index:04d}.bin')
+                if backup is None or backup['mode']!=0o600 or backup['sha256']!=row['before']['sha256']:raise Conflict('Original backup changed/missing.')
+        journal=root.snapshot(generation+'/journal.jsonl')
+        if journal is None or journal['mode']!=0o600 or not journal['data'].endswith(b'\n') or checked_json(journal['data'].splitlines()[-1])!={'event':'complete'}:raise Conflict('Local journal incomplete.')
+        validate_journal(journal['data'], plan, op['operation'])
+        refuse_transition(root)
+        root.assert_current()
+        print(json.dumps({'files':'coherent','local_recovery':'verified at this location','integration':'not assessed','runtime':'not assessed','version':VERSION},indent=2))
+    finally:root.close()
+
+
+def recovery_preview(root: Tree) -> dict:
+    """A read-only reconciliation proposal; it never clears ownership or resumes writes."""
+    claim = root.snapshot(TRANSITION+'/claim.json')
+    if claim is None or claim['mode'] != 0o600:
+        raise Conflict('Incomplete transition claim; manual preservation-first review required.')
+    value = checked_json(claim['data'])
+    if not isinstance(value,dict) or set(value)!={'schema','operation'} or value['schema']!=1:
+        raise Conflict('Malformed claim; manual review required.')
+    operation = checked_token(value['operation'])
+    generation = '.intenthera/private/operations/'+operation
+    envelope = private_json(root,generation+'/plan.json')
+    if envelope is None or set(envelope)!={'plan','plan_sha256'} or digest(encoded(envelope['plan']))!=envelope['plan_sha256']:
+        raise Conflict('Incomplete original plan; manual reconciliation required.')
+    plan = envelope['plan'];validate_plan(plan)
+    if plan['root']!=str(root.path) or plan['root_identity']!=root.identity:
+        raise Conflict('Interrupted operation moved; preserve history for manual review.')
+    git_private_guard(root);verify_exclusion(root)
+    files = []
+    for index,row in enumerate(plan['files']):
+        current=brief(root.snapshot(row['path']))
+        if current not in (row['before'],row['after']):
+            raise Conflict('Intervening change blocks recovery: '+row['path'])
+        target=root.snapshot(generation+f'/target-{index:04d}.bin')
+        if target is None or target['mode']!=0o600 or target['sha256']!=row['after']['sha256']:
+            raise Conflict('Staging incomplete/changed; manual reconciliation required.')
+        if row['before'] is not None:
+            backup=root.snapshot(generation+f'/original-{index:04d}.bin')
+            if backup is None or backup['mode']!=0o600 or backup['sha256']!=row['before']['sha256']:
+                raise Conflict('Required original missing/changed; manual review required.')
+        files.append({'path':row['path'],'current':current,'target_sha256':target['sha256']})
+    # Recovery also preserves newer local receipts, not only root entry files.
+    expected_op={'schema':2,'operation':operation,'root':str(root.path),'root_identity':root.identity,'preview_sha256':envelope['plan_sha256'],'state':'incomplete'}
+    expected_state={'schema':2,'operation':operation,'preview_sha256':envelope['plan_sha256'],'status':'complete'}
+    for path, permitted in (('.intenthera/private/operation.json',(expected_op,dict(expected_op,state='complete'))),('.intenthera/state.json',(expected_state,))):
+        current=root.snapshot(path)
+        if brief(current)!=plan['local_before'][path] and (current is None or current['mode']!=0o600 or checked_json(current['data']) not in permitted):
+            raise Conflict('Intervening local history change blocks recovery; preserve it.')
+    return {'schema':1,'action':'complete-known-transition','root':str(root.path),'root_identity':root.identity,
+            'operation':operation,'original_plan_sha256':envelope['plan_sha256'],'source_sha256':source_digest(payload()),
+            'claim_sha256':claim['sha256'],'files':files,
+            'local_current':{p:brief(root.snapshot(p)) for p in ('.intenthera/state.json','.intenthera/private/operation.json')},
+            'cautions':['Confirm previous operator has ended and affected sessions/editors are paused.','Exclusive local lock must be acquired; no PID/age shortcut.','Complete exact known targets only; no automatic rollback.']}
+
+
+def recover_apply(args) -> None:
+    supplied=checked_json(read_plan_file(args.plan))
+    if not isinstance(supplied,dict) or set(supplied)!={'plan','plan_sha256'} or supplied['plan_sha256']!=args.confirm or digest(encoded(supplied['plan']))!=args.confirm:
+        raise Conflict('Recovery confirmation does not match exact preview.')
+    proposal=supplied['plan']
+    if not isinstance(proposal,dict) or proposal.get('action')!='complete-known-transition':
+        raise Conflict('Unknown recovery action.')
+    root=Tree(proposal['root'],receiving=True);claim=None
+    try:
+        if recovery_preview(root)!=proposal:
+            raise Conflict('Recovery preview is stale; preserve changes and preview again.')
+        # Exact explicit owner-ended assertion plus a nonblocking lock on the SAME inode.
+        # A live conforming predecessor holds that inode, so it cannot be taken over.
+        claim=Transition(root,proposal['operation'])
+        if recovery_preview(root)!=proposal:
+            raise Conflict('Recovery state changed during ownership handover.')
+        generation='.intenthera/private/operations/'+claim.operation
+        envelope=private_json(root,generation+'/plan.json')
+        execute_transition(root,claim,envelope['plan'],generation,recovering=True)
+        print(json.dumps({'files':'recovered and read back','integration':'not assessed','runtime':'not assessed','version':VERSION},indent=2))
+    finally:
+        if claim:claim.close()
+        root.close()
+
+
+def manifest_bytes(project_id: str, hosts: list[str], mode: str, data: dict[str, bytes]) -> bytes:
+    """Public configuration identity; contains no installation originals or machine IDs."""
+    if not re.fullmatch(r'[0-9a-f]{32}', project_id):
+        raise Conflict('Invalid logical project identifier.')
+    entries = {}
+    for host in hosts:
+        content = data[ENTRY[host]]
+        suffix = pointer(host, mode)
+        if not content.endswith(suffix) or content.count(b'<!-- Intenthera ') != 1:
+            raise Conflict('Ambiguous or changed Intenthera pointer: ' + ENTRY[host])
+        entries[host] = digest(content[:-len(suffix)])
+    return encoded({'schema': 1, 'project_id': project_id, 'version': VERSION,
+                    'source_sha256': source_digest(payload()), 'hosts': hosts, 'mode': mode,
+                    'custom_entry_sha256': entries,
+                    'files': {p: digest(b) for p, b in sorted(data.items())
+                              if p != '.intenthera/project-manifest.json'}}) + b'\n'
+
+
+def portable_configuration(root: Tree, host: str | None) -> dict:
+    """Read-only point-in-time integrity, not authentication or semantic adoption."""
+    saved = root.snapshot('.intenthera/project-manifest.json')
+    if saved is None:
+        if root.snapshot('.intenthera/host.json'):
+            raise Conflict('Legacy migration required; private history is not portable configuration.')
+        raise Conflict('Project is not configured; use setup preview.')
+    manifest = checked_json(saved['data'])
+    keys = {'schema', 'project_id', 'version', 'source_sha256', 'hosts', 'mode', 'custom_entry_sha256', 'files'}
+    if not isinstance(manifest, dict) or set(manifest) != keys or manifest['schema'] != 1:
+        raise Conflict('Unknown or malformed portable manifest.')
+    if manifest['version'] != VERSION or manifest['source_sha256'] != source_digest(payload()):
+        raise Conflict('Loaded plugin content/version differs; use reviewed migration, not a binding refresh.')
+    hosts, mode = manifest['hosts'], manifest['mode']
+    if hosts not in (['codex'], ['claude'], ['codex', 'claude']) or mode not in ('adapt', 'replace'):
+        raise Conflict('Invalid portable host/mode configuration.')
+    if host is not None and host not in hosts:
+        raise Conflict('This project is not configured for the actual selected host: ' + host)
+    competing_sources(root, hosts)
+    retained = b''
+    if mode == 'replace':
+        item = root.snapshot('.intenthera/project/RETAINED_POLICIES.md')
+        if item is None:
+            raise Conflict('Retained mandatory policies are missing.')
+        retained = item['data']
+        retained.decode('utf-8')
+    expected = fixed_data(hosts, mode, retained)
+    custom = manifest['custom_entry_sha256']
+    if not isinstance(custom, dict) or set(custom) != set(hosts):
+        raise Conflict('Malformed custom-entry contract.')
+    observed = {}
+    for selected in hosts:
+        entry = ENTRY[selected]
+        item = root.snapshot(entry)
+        suffix = pointer(selected, mode)
+        if item is None or not item['data'].endswith(suffix) or item['data'].count(b'<!-- Intenthera ') != 1:
+            raise Conflict('Changed or ambiguous entry pointer: ' + entry)
+        if digest(item['data'][:-len(suffix)]) != custom[selected]:
+            raise Conflict('Project instructions changed; use reviewed configuration-update preview: ' + entry)
+        expected[entry] = item['data']
+    if manifest_bytes(manifest['project_id'], hosts, mode, expected) != saved['data']:
+        raise Conflict('Portable manifest differs from independently derived plugin/project contract.')
+    for path, data in expected.items():
+        item = root.snapshot(path)
+        if item is None or item['data'] != data:
+            raise Conflict('Protected file changed or missing: ' + path)
+        observed[path] = item['sha256']
+    git_private_guard(root)
+    verify_exclusion(root)
+    for path, sha in observed.items():
+        item = root.snapshot(path)
+        if item is None or item['sha256'] != sha:
+            raise Conflict('Configuration changed during check; retry only after coordination.')
+    if root.snapshot('.intenthera/project-manifest.json') != saved:
+        raise Conflict('Manifest changed during check.')
+    return manifest
+
+
+def check_project(path: str, host: str | None = None) -> None:
     root = Tree(path, receiving=True)
     try:
-        saved = root.snapshot('.intenthera/state.json')
-        if saved is None:
-            raise Conflict('No completed installation record. Preserve any originals/journal; setup may be incomplete.')
-        if saved['mode'] != 0o600:
-            raise Conflict('Private installation record permissions changed.')
-        state = checked_json(saved['data'])
-        if not isinstance(state, dict) or set(state) != {'schema', 'status', 'version', 'plan_sha256', 'plan'} or state['schema'] != 1 or state['status'] != 'complete' or state['version'] != VERSION or digest(encoded(state['plan'])) != state['plan_sha256']:
-            raise Conflict('Malformed/incomplete installation record.')
-        plan = state['plan']
+        refuse_transition(root)
         operation = root.snapshot('.intenthera/private/operation.json')
-        if operation is None or operation['mode'] != 0o600:
-            raise Conflict('Missing operation receipt; reconcile manually.')
-        operation_record = checked_json(operation['data'])
-        if not isinstance(operation_record, dict) or set(operation_record) != {'schema', 'operation', 'root_identity', 'preview_sha256', 'state'} or operation_record.get('schema') != 1 or not re.fullmatch(r'[0-9a-f]{32}', str(operation_record.get('operation'))) or operation_record.get('state') != 'complete' or operation_record.get('root_identity') != root.identity or operation_record.get('preview_sha256') != state['plan_sha256']:
-            raise Conflict('Incomplete or inconsistent operation receipt; reconcile manually.')
-        records = validate_record_paths(plan)
-        if host is not None and host not in plan['hosts']:
-            raise Conflict('This project is not configured for the actual selected host: ' + host)
-        competing_sources(root, plan['hosts'])
-        if plan['source_sha256'] != source_digest(payload()):
-            raise Conflict('Loaded plugin content/version differs from the project binding. Keep the pinned version; commission a reviewed migration before updating.')
-        if plan['root'] != str(root.path) or plan['root_identity'] != root.identity:
-            raise Conflict('Installed project identity changed.')
-        if plan.get('mode') not in ('adapt', 'replace'):
-            raise Conflict('Invalid installation mode.')
-        retained = b''
-        if plan['mode'] == 'replace':
-            backup = root.snapshot('.intenthera/private/retained-policy.bin')
-            if backup is None or backup['mode'] != 0o600 or backup['sha256'] != plan['retained_policy']['sha256']:
-                raise Conflict('Retained-policy backup differs; manual reconciliation required.')
-            retained = backup['data']
-        expected = fixed_data(plan['hosts'], plan['mode'], retained)
-        for index, item in enumerate(records):
-            path = item['path']
-            expected_mode = 0o644
-            if path in ENTRY.values():
-                original = b''
-                if item['before'] is not None:
-                    backup = root.snapshot(f'.intenthera/private/original-{index:04d}.bin')
-                    if backup is None or not isinstance(item['before'], dict) or set(item['before']) != {'sha256', 'mode'} or backup['sha256'] != item['before']['sha256'] or backup['mode'] != 0o600:
-                        raise Conflict('Original backup/record differs; manual reconciliation required.')
-                    original = backup['data'] if plan['mode'] == 'adapt' else b''
-                    expected_mode = item['before']['mode']
-                host = next(h for h, entry in ENTRY.items() if entry == path)
-                expected[path] = original + pointer(host, plan['mode'])
-            if item['after']['sha256'] != digest(expected[path]) or item['after']['mode'] != expected_mode:
-                raise Conflict('Installed record differs from the independently derived source contract: ' + path)
-        problems = [item['path'] for item in records if brief(root.snapshot(item['path'])) != item['after']]
-        if problems:
-            raise Conflict('Installed files changed or missing: ' + ', '.join(problems))
-        git_private_guard(root)
-        verify_exclusion(root)
-        print(json.dumps({'files': 'coherent', 'integration': 'not assessed by this command', 'runtime': 'not assessed by this command', 'version': VERSION}, indent=2))
+        state = root.snapshot('.intenthera/state.json')
+        history = local_history(root)
+        manifest = portable_configuration(root, host)
+        if root.snapshot('.intenthera/private/operation.json') != operation or root.snapshot('.intenthera/state.json') != state:
+            raise Conflict('Local operation changed during check.')
+        refuse_transition(root)
+        root.assert_current()
+        print(json.dumps({'files': 'coherent', 'version': VERSION,
+                          'integration': 'not assessed by this command', 'runtime': 'not assessed by this command',
+                          'local_recovery': history + '; separate check-installation required',
+                          'project_id': manifest['project_id']}, indent=2))
     finally:
         root.close()
+
+
+def refuse_transition(root: Tree) -> None:
+    try:
+        os.stat(TRANSITION, dir_fd=root.fd, follow_symlinks=False)
+    except FileNotFoundError:
+        return
+    raise Conflict('An unfinished Intenthera transition exists; preserve it and use reviewed recovery.')
 
 
 def main():
@@ -573,17 +1065,56 @@ def main():
     check = sub.add_parser('check', help='Read-only file integrity check; not runtime or adoption certification.')
     check.add_argument('--project', required=True)
     check.add_argument('--host', choices=('codex', 'claude'), help='Actual host whose project membership must be verified.')
+    local = sub.add_parser('check-installation', help='Strict local recovery/history check; not portable startup.')
+    local.add_argument('--project', required=True)
+    local.add_argument('--host', choices=('codex', 'claude'))
+    migration = sub.add_parser('migrate-preview', help='Reviewed upgrade or same-version rule/host update; read-only.')
+    migration.add_argument('--project', required=True)
+    migration.add_argument('--host', choices=('codex','claude','both'))
+    migration.add_argument('--previous-plugin', help='Absolute pinned old kit path; never executed.')
+    migration.add_argument('--adopt-current', action='store_true', help='Explicit new-baseline adoption without historical proof; inspect all rules.')
+    migrate_apply = sub.add_parser('migrate-apply', help='Apply an exact confirmed migration preview.')
+    migrate_apply.add_argument('--plan', required=True)
+    migrate_apply.add_argument('--confirm', required=True)
+    migrate_apply.add_argument('--consumers-paused', action='store_true', required=True)
+    migrate_apply.add_argument('--policy-reviewed', action='store_true')
+    migrate_apply.add_argument('--baseline-reviewed', action='store_true', help='Owner reconciled complete unverified previous guide/policy content; does not prove history.')
+    recover = sub.add_parser('recover-preview', help='Read-only exact interrupted-transition reconciliation.')
+    recover.add_argument('--project', required=True)
+    recovery = sub.add_parser('recover-apply', help='Complete only an exact owner-approved known transition.')
+    recovery.add_argument('--plan', required=True)
+    recovery.add_argument('--confirm', required=True)
+    recovery.add_argument('--consumers-paused', action='store_true', required=True)
+    recovery.add_argument('--prior-owner-ended', action='store_true', required=True)
     args = parser.parse_args()
     if args.command == 'preview':
         root = Tree(args.project, receiving=True)
         try:
             hosts = ['codex', 'claude'] if args.host == 'both' else [args.host]
-            plan, _ = derive(root, hosts, args.mode, args.replace_entry, args.retained_policy)
+            plan, data = derive(root, hosts, args.mode, args.replace_entry, args.retained_policy)
+            bind_local_baseline(root, plan, data)
             print(json.dumps({'plan_sha256': digest(encoded(plan)), 'plan': plan}, indent=2))
         finally:
             root.close()
-    elif args.command == 'apply':
+    elif args.command == 'migrate-preview':
+        root=Tree(args.project,receiving=True)
+        try:
+            hosts = (['codex','claude'] if args.host=='both' else [args.host]) if args.host else None
+            plan,data=derive_migration(root,hosts,args.previous_plugin,args.adopt_current)
+            print(json.dumps({'plan_sha256':digest(encoded(plan)), 'plan':plan},indent=2))
+        finally:root.close()
+    elif args.command in ('apply', 'migrate-apply'):
         apply_plan(args)
+    elif args.command=='recover-preview':
+        root=Tree(args.project,receiving=True)
+        try:
+            proposal=recovery_preview(root)
+            print(json.dumps({'plan_sha256':digest(encoded(proposal)),'plan':proposal},indent=2))
+        finally:root.close()
+    elif args.command=='recover-apply':
+        recover_apply(args)
+    elif args.command == 'check-installation':
+        check_installation(args.project, args.host)
     else:
         check_project(args.project, args.host)
 

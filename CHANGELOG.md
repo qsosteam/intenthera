@@ -1,5 +1,14 @@
 # Changelog
 
+## Candidate 0.3.0-dev — 6 October 2026 — under testing
+
+- Portable configuration manifest and startup check, separate from private same-folder installation evidence.
+- Exact reviewed legacy/current migration and conservative forward recovery with one-mutator ownership.
+- Isolated direct-source execution and narrow non-consumed engine-cache tolerance.
+- Published as experimental source for testing, not a production-ready or host/cloud-qualified release.
+- Local checks and independent source review passed. Fresh native/cloud qualification remains outstanding; no installed plugins or project bindings migrated by publication.
+- Added a short candidate test guide with full plugin fingerprint, exact-source selection, preview approval and fresh-session limitations.
+
 ## Version 0.2.2-dev — 6 October 2026
 
 - Added project discovery/confirmation followed by /co-plan of a proportionate section programme for new ideas and whole-project replanning.

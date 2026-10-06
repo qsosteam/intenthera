@@ -1,6 +1,6 @@
 {
   "name": "intenthera",
-  "version": "0.2.2-dev",
+  "version": "0.3.0-dev",
   "description": "Turn intent into considered plans and carefully checked work.",
   "skills": "./skills/"
 }
