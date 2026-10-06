@@ -11,6 +11,8 @@ Before using this workflow, follow [installed host startup](../../project/START_
 
 Before starting or resuming, read [the protocol](references/co-plan-protocol.md) and [native reviewer runtime](references/reviewer-runtime.md). Installing, inspecting, or explaining this skill does not start a planning run.
 
+For commissioned new-project planning or whole-project replanning, read [project planning](../delivery-workflow/references/project-planning.md). First establish or confirm the project, then use this run to design the section programme before the section interviews. If this run already concerns that programme, continue its phases once; do not recursively launch another programme run. Resume an adequate approved programme rather than recreate it. Bounded changes retain the ordinary route below.
+
 Before understanding or planning decisions that affect permissions, sensitive data, untrusted inputs/files, external integrations, dependencies/install scripts or AI/tool actions, read [security guidance](../delivery-workflow/references/security-route.md). Keep this planning commission and the specialist invocation restrictions; guidance does not launch a scan or authorise implementation.
 
 Before planning dependent decisions about a requested performance assessment/optimisation, approved performance requirement, a slow/regressing path or an important workload/resource change, read [performance guidance](../delivery-workflow/references/performance.md). Keep this planning authority; the guide adds conditional checks, not implementation or benchmark permission.

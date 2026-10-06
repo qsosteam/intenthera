@@ -2,7 +2,7 @@
 
 [← Setup](install.md) · [Status](status.md)
 
-**Keep the old version working until a reviewed cutover is ready.** v0.2.1-dev intentionally refuses existing `.intenthera` installations and competing project skill definitions. There is no migration, update or removal command.
+**Keep the old version working until a reviewed cutover is ready.** v0.2.2-dev intentionally refuses existing `.intenthera` installations and competing project skill definitions. There is no migration, update or removal command.
 
 1. Inventory the actual old installation: pinned version, host scope, complete receipt, startup entries, project/global discovery sources, shared skill bodies, mandatory rules, task records and any newer edits. Titles and similarly named vendor skills are not ownership evidence.
 2. Preserve exact originals privately with modes and hashes. Keep all planning questions, answers, decisions and source records intact; do not reduce them to summaries or put private copies in this public repo. Verify recovery against the current project, including changes made since original setup.
@@ -13,5 +13,7 @@
 For an update to an already configured plugin project, keep its pinned package while planning the same deliberate rebind. Content identity is location-independent: moving an identical cache does not require migration; changing bytes does.
 
 The v0.2.1-dev cache compatibility patch changes the bound engine and manifests. An existing v0.2.0-dev project therefore still needs this reviewed rebind; accepting Claude's native housekeeping does not waive its old receipt. Keep the old package and records until the new setup and receiving sessions are verified.
+
+Version v0.2.2-dev changes planning instructions, the required-resource list and version manifests. Projects bound to v0.2.1-dev still need the same reviewed cutover before using these changes. Publication alone does not update plugins, project bindings or previous accepted planning.
 
 This release does not migrate existing projects or global skills automatically. Old [v0.1.1-dev](https://github.com/qsosteam/intenthera/tree/v0.1.1-dev) remains available unchanged. Instructions and preimage checks are cooperative controls, not a global lock, sandbox or guarantee against every concurrent writer.

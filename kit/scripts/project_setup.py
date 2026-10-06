@@ -18,11 +18,11 @@ import sys
 import uuid
 
 SOURCE = Path(__file__).resolve().parents[1]
-VERSION = '0.2.1-dev'
+VERSION = '0.2.2-dev'
 SKILLS = frozenset('setup-project delivery-workflow clarify-requirements clarify-and-record explore-options focused-research deep-technical-research prototype co-plan write-spec plan-tickets map-decisions domain-modeling module-design assess-architecture implement tdd debugging review-changes handoff writing-for-agents assess-code-quality refactor-for-clarity'.split())
 GUIDANCE = frozenset(('START_HERE.md', 'CURRENT.md', 'RECORDS.md', 'TRACKER.md'))
 EXPLICIT_ONLY = frozenset(('map-decisions', 'clarify-and-record', 'write-spec', 'plan-tickets', 'handoff', 'assess-architecture'))
-REQUIRED_RESOURCES = frozenset(('runtime/codex.md', 'runtime/claude.md', 'LICENSES/LICENSE', 'LICENSES/THIRD_PARTY_NOTICES.md', 'LICENSES/Matt-Pocock-MIT.txt', 'LICENSES/Addy-Osmani-MIT.txt'))
+REQUIRED_RESOURCES = frozenset(('runtime/codex.md', 'runtime/claude.md', 'LICENSES/LICENSE', 'LICENSES/THIRD_PARTY_NOTICES.md', 'LICENSES/Matt-Pocock-MIT.txt', 'LICENSES/Addy-Osmani-MIT.txt', 'skills/delivery-workflow/references/project-planning.md'))
 LIMIT = 8 * 1024 * 1024
 ENTRY = {'codex': 'AGENTS.md', 'claude': 'CLAUDE.md'}
 

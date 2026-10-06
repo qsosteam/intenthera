@@ -2,7 +2,7 @@
 
 [← Start page](../README.md) · [Workflow maps →](workflow.md#map-1)
 
-There are two steps: install the plugin in your app, then set up each project. You only need **Codex or Claude Code**, not both. Use the [pinned v0.2.1-dev download](https://github.com/qsosteam/intenthera/archive/refs/tags/v0.2.1-dev.zip); keep that folder intact. Do not use a moving `main` download as an approved update.
+There are two steps: install the plugin in your app, then set up each project. You only need **Codex or Claude Code**, not both. Use the [pinned v0.2.2-dev download](https://github.com/qsosteam/intenthera/archive/refs/tags/v0.2.2-dev.zip); keep that folder intact. Do not use a moving `main` download as an approved update.
 
 Before installing, check for older Intenthera global/project skills. If present, follow [migration](migration.md) first. Never enable duplicate workflow sources as a shortcut.
 
@@ -13,7 +13,7 @@ From your receiving project, replace the example with the absolute **unzipped re
 ### Codex
 
 ```sh
-codex plugin marketplace add "/path/to/intenthera-0.2.1-dev"
+codex plugin marketplace add "/path/to/intenthera-0.2.2-dev"
 codex plugin add intenthera@intenthera
 ```
 
@@ -22,7 +22,7 @@ These commands register the marketplace and install/enable the plugin in your Co
 ### Claude Code
 
 ```sh
-claude plugin marketplace add "/path/to/intenthera-0.2.1-dev" --scope local
+claude plugin marketplace add "/path/to/intenthera-0.2.2-dev" --scope local
 claude plugin install intenthera@intenthera --scope local
 ```
 
@@ -79,7 +79,7 @@ Shared skills, adapters and reviewers stay in the plugin. No `.agents/skills`, `
 
 Setup refuses an existing `.intenthera` installation, conflicting skill files, symlinks and stale previews. It does not change global skills or app permissions. There is no automatic update or removal yet.
 
-For an existing installation, keep using the version that created it for integrity checks. v0.2.1-dev neither checks nor upgrades earlier versions, including v0.2.0-dev. Native plugin updates do not rewrite project bindings. See [migration](migration.md); never delete an installation or edit its receipt to bypass refusal.
+For an existing installation, keep using the version that created it for integrity checks. v0.2.2-dev neither checks nor upgrades earlier versions, including v0.2.1-dev. Native plugin updates do not rewrite project bindings. See [migration](migration.md); never delete an installation or edit its receipt to bypass refusal.
 
 ## If setup stops halfway
 

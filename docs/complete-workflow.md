@@ -25,6 +25,8 @@ This covers the maintained **delivery workflow**, not every installed plugin. Th
 
 ## Optional help
 
+Whole-project planning has a [section-by-section route](project-planning.md): confirm the project, /co-plan its planning sections, approve the list, then answer normally three ready questions per batch. Each completed section needs a gap check, full-wording master and owner confirmation. Included in v0.2.2-dev; existing projects need [reviewed migration](migration.md).
+
 Choose only what the task needs and permits. These are supporting tools, not another sequence to complete.
 
 | Need | Skill and boundary |

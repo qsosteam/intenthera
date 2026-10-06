@@ -102,6 +102,8 @@ Reuse settled answers. Fill only real gaps. Ordinary clarification needs no full
 
 You arrive with a **clear outcome, boundaries and remaining evidence**. The project determines the necessary planning depth.
 
+**New project or whole-project rethink?** [Plan in sections →](project-planning.md): understand and confirm the project → /co-plan the section list → your approval → one section at a time, usually three ready questions per batch → gap check and full-wording master. Small changes keep the shorter route below.
+
 ![Map 3 reading overview: plan route. Exact paths follow below.](../assets/guide/plan-route.svg)
 
 <details>

@@ -8,7 +8,7 @@ Plan clearly. Build what was agreed. Check the result. Keep the record.
 
 ## Put it in your project
 
-1. [Download v0.2.1-dev](https://github.com/qsosteam/intenthera/archive/refs/tags/v0.2.1-dev.zip) and unzip it.
+1. [Download v0.2.2-dev](https://github.com/qsosteam/intenthera/archive/refs/tags/v0.2.2-dev.zip) and unzip it.
 2. [Install the plugin in your app](docs/install.md#1-install-the-plugin). You only need the app you use.
 3. Open your project, then ask:
 
@@ -39,6 +39,8 @@ Read down the numbered path. Use the same stage numbers in the [guided tour](doc
 [Workflow with skills](docs/complete-workflow.md) · [Optional supporting skills](docs/complete-workflow.md#optional-help) · [Detailed decision paths](docs/workflow.md#map-1)
 
 The main path stays simple. Branches and supporting rules appear only when you need them.
+
+[Planning a whole project in sections →](docs/project-planning.md)
 
 ## What stays yours
 

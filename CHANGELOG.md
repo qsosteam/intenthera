@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 0.2.2-dev — 6 October 2026
+
+- Added project discovery/confirmation followed by /co-plan of a proportionate section programme for new ideas and whole-project replanning.
+- Plan one section at a time, normally with three independent ready questions per batch; preserve partial answers, exact originals, supersession and dependent-section reopening.
+- Require gap checks, full-wording masters and owner confirmation before section completion. Small changes and existing approved programmes keep their shorter/resume routes.
+- Added the shared planning reference to package-completeness checks. Older tags remain unchanged; existing projects need reviewed migration before adopting this version.
+
 ## Version 0.2.1-dev — 5 October 2026
 
 - Fixed setup checks in Claude Code caches containing native `.in_use/<PID>` markers.

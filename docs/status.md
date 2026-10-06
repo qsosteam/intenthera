@@ -2,7 +2,13 @@
 
 [← Start page](../README.md) · [Setup →](install.md)
 
-## Version 0.2.1-dev
+## Version 0.2.2-dev
+
+Adds [section-by-section project planning](project-planning.md): discover or inspect and confirm the project, /co-plan a proportionate planning programme, then work through sections with normally three independent ready questions per batch. Preserve original answers, gap checks, full-wording masters and owner confirmation. Small changes and approved-programme resumes keep their shorter routes.
+
+The source change passed the applicable setup/package checks and independent instruction review, including twelve synthetic planning cases. The previous suite's unchanged-body assertion is intentionally obsolete for this three-body amendment; it was retained and replaced by exact commissioned-change preservation checks, not reported as passing. Release-version and compatibility checks are recorded privately. These do not establish installed-host automatic routing or universal planning correctness. Existing projects still require reviewed migration; publishing a new download does not update their bindings.
+
+## Version 0.2.1-dev (historical source checks)
 
 A narrow compatibility patch for Claude Code's native `.in_use/<PID>` cache markers. It preserves the workflow bodies and deliberate project-rebind boundary. Unknown metadata shapes are refused; concurrent metadata changes can require a retry. Publication and actual installed-cache qualification are separate from source tests and review.
 

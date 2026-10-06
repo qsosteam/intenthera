@@ -17,6 +17,8 @@ Ask neutrally about owner preferences. Give a recommendation only when evidence 
 
 ## Work the design tree
 
+Within an approved whole-project section programme, read [project planning](../delivery-workflow/references/project-planning.md). Normally ask three independent ready questions in that section per batch, preserving question IDs, exact answers and pending branches. Ask fewer when readiness or dependencies require it; explain without padding. Do not begin a new programme from an ordinary standalone grilling request. The frontier rules below remain controlling for question dependencies; programme and section completion are distinct from this interview's empty frontier.
+
 When asked to draft questions for another person, read [recipient questionnaire](references/recipient-questionnaire.md). Preserve externally held unanswered decisions and delivery/privacy authority; drafting does not resolve them or authorize sending.
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
