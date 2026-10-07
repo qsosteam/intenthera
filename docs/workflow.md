@@ -149,6 +149,8 @@ In words: reuse a sound plan rather than reopen its interview. Full `/co-plan` h
 
 Reuse adequate plans. Optional `/co-plan` has four phases, with three approvals at every phase. `/write-spec`, `/plan-tickets` and `/map-decisions` are used when requested.
 
+After `/co-plan`, you get a plain-English explanation in chat: what was agreed and why, what changes or stays unchanged, important limits, and what happens next. If planning pauses, the explanation tells you what is still unresolved. Document links support it; the full planning records stay intact.
+
 **Previous:** [Map 2 — Understand the request](#map-2). **Continue:** [Map 4 — Build and test](#map-4), or [Map 6 — Planning-only handover](#map-6). **Back to overview:** [Map 1, stage 2](#map-1).
 
 <a id="map-4"></a>

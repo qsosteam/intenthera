@@ -164,4 +164,19 @@ When applying shared active instructions, required exact-candidate semantic, str
 
 For a completed planning handoff, preserve the full substantive original questions/answers, attribution, sequence, qualifications and final decision wording under the receiving project's record policy. Where a master is required, reconcile relevant original blocks and final decisions into it verbatim before a completion/closure claim; summaries and links are indexes, not replacements. Keep an original-to-master coverage receipt and semantic missing-context check. Unavailable or protected originals remain disclosed gaps; do not reconstruct quotes or imply an extract is a complete history. Respect the approved privacy/storage boundary and seek direction for conflicting record requirements. Identify the exact current decision/spec revisions and permitted next step. For locally adapted user-invoked skills, name the selected file/version and explain that vendor invocation is separate; do not automatically launch them or claim local installation changes plugin routing.
 
+## Owner summary in chat
+
+At every completed, paused or blocked owner-facing planning handoff, give a standalone explanation in plain English before supporting document links. Explain:
+
+- What was agreed and the practical reasons for the choices.
+- What will change, what stays unchanged and what is outside the plan.
+- Material unresolved questions, risks, qualifications, dissent and evidence limits.
+- The next permitted step and any genuinely outstanding owner decision or permission.
+
+Use the exact current reviewed decisions and their reasons, including after resume; distinguish proposals and superseded decisions from the current outcome. Recover from current originals when needed rather than inventing a decision or rationale. For paused or blocked work, lead with what remains and why, then explain useful progress as partial—not completed convergence. Separate planning approval from implementation, verification, publication, installation and owner acceptance; do not request permission already given or infer new authority from agreement.
+
+Keep detail proportional to the task and the owner's requested depth. A short answer must still retain decision-changing qualifications. Choose a readable structure rather than a fixed template or word count; internal vote rounds and routine progress updates need not repeat the full handoff. Respect the privacy boundary: explain protected gaps safely without copying restricted originals into chat.
+
+The handoff is ready only when the owner can understand the substantive outcome, important limits and next step from the chat alone. Paths, approval counts or “see the document” cannot satisfy this criterion. Keep the full original records and required master intact; this explanation is a companion, not replacement authority. Detailed procedural receipts remain available in the run record rather than displacing the explanation.
+
 Report current phase, deliverable paths, actual reviewer identities and lineage, iteration counts, unresolved findings, coverage gaps, mitigation counts, accepted risks with rationale/owner, evidence limits, and separate states for planned, implemented, verified, committed, deployed, and accepted. Lead with remaining work when blocked.

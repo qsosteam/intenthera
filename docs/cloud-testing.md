@@ -6,6 +6,8 @@
 
 ## Select the right candidate
 
+This test handoff is pinned to commit `efd432e1c332eae964b12d01217c4cb239e85d10`. The version and fingerprint below identify that published portable-setup candidate, not later source changes sharing the same development version. Keep that exact candidate for the existing test; a different candidate needs its own identity and test handoff.
+
 - Version: `0.3.0-dev`.
 - Expected full plugin content fingerprint: `9a811e6ceae6e5fa54bfa204588ce55c7ded90edb624546be0a8b1f66f487439`.
 - Use the exact published commit supplied with the test handoff—not moving `main`, a version label alone, or the older v0.2.2-dev download.

@@ -31,7 +31,8 @@ When planning commit/history/version decisions, read [Git guidance](../delivery-
 3. Converge on the **plan**: approach, acceptance criteria, dependencies, testing, security, operations, ownership, and decisions.
 4. Converge on a **premortem** with stable failure-mode IDs.
 5. **Harden** the plan against every failure mode and complete a full coherence and coverage review.
-6. Apply a target artifact only when separately requested and authorized. Planning alone never authorizes implementation.
+6. At each completed, paused or blocked owner handoff, give the [owner summary in chat](references/co-plan-protocol.md#owner-summary-in-chat). The owner must be able to understand the planning outcome without opening the records.
+7. Apply a target artifact only when separately requested and authorized. Planning alone never authorizes implementation.
 
 ## Roles and votes
 
