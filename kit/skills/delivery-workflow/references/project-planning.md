@@ -49,3 +49,35 @@ Only then mark the section complete under the project's actual tracker permissio
 Checkpoint the current programme revision, section, exact batch/question IDs, answers received, unanswered questions, current decisions, evidence gaps, dependencies, approval state and next permitted step. On resume verify that checkpoint and current sources; do not restart discovery or silently discard a partially answered batch.
 
 When the owner changes direction, preserve that batch and its original answer lineage. Record the change and identify pending questions that remain applicable versus explicitly superseded questions. Follow dependencies to reopen affected sections and invalidate their current completion where necessary, while preserving historical acceptance. Revise the programme visibly if section boundaries, order, dependencies or completion criteria change; obtain approval for material programme changes. Leave unaffected accepted decisions alone. Resume at the next applicable ready question, not at a guessed answer.
+
+## 6. Finish the whole plan and hand over
+
+Use this step when all sections appear complete, or when resuming whole-plan closeout. **Finished sections are not proof that the whole plan fits together or is ready to build.** Recover the exact approved programme, current revisions of every section master, original purpose/success/exclusions, amendments and acceptance/evidence records. For an existing project, inspect permitted current code/maps, policies and migration constraints where they affect feasibility; existing code is not owner intent.
+
+### Check the connections and resolve gaps
+
+Reconcile the whole plan against its original purpose and across sections: contradictions, shared concepts/data/state and owners, producer-consumer contracts, dependencies, whole-system success/failure/refusal/recovery, required research and testability. Include security/privacy, compatibility, operations and rollout where applicable. Reuse existing requirement IDs/maps; sections are not automatically capabilities, code modules or tickets.
+
+For each finding record the affected requirement/section, consequence, responsible decision role and clearing question/evidence. Distinguish required gaps from advisory or optional work. Ask only decision-changing questions, normally three independent ready ones; reuse settled answers. Research, experiments and independent/specialist review retain their existing triggers and authority; this step does not automatically invoke /co-plan or another explicit-only workflow.
+
+Resolve required gaps through dated amendments and the appropriate owners. Preserve original wording and historical acceptance; reopen only affected decisions/dependents. Missing/protected originals or required research hold the completion/readiness they affect. Do not postpone evidence beyond the decision it protects. Actual owner-approved scope changes or residual-risk acceptance need their rationale and accountable owner; they cannot turn missing critical proof into verification. Independent ready scope may continue under existing authority without claiming the whole plan is complete.
+
+### Assemble the faithful handover
+
+Make the handover from the authoritative section masters and original records, not chat memory. Reuse an adequate existing master/index/checkpoint. Include the current source revisions and original objective/scope, section acceptance and coverage, agreed decisions/constraints, shared dependencies and ownership, test/evidence plan, unresolved/accepted risks and next gates. Keep linked section masters authoritative rather than replacing them with summaries.
+
+Where the owner or receiving policy requires a complete combined master, copy all relevant substantive original questions/answers and final decisions **word for word**, with attribution, sequence, dates, qualifications and clear current-versus-superseded status. Reconcile original blocks against the handover/master with an exact-copy coverage receipt and semantic missing-context/contradiction review. Keep confidential originals within approved storage and recipient boundaries; disclose missing sources rather than reconstructing quotes or presenting an index/partial extract as a complete master.
+
+Explain the agreed plan, reasons, changes, outstanding concerns and next permitted step plainly in chat. Obtain required owner acceptance of the reconciled whole planning baseline; reuse existing explicit acceptance when the baseline is unchanged. Reviewer agreement does not supply owner acceptance or building permission. Whole-plan completion requires resolved required findings, faithful records and the applicable acceptance gate, not green issue labels. Tracker closure still needs actual write/status authority.
+
+### Turn the agreement into a build plan when commissioned
+
+First reuse adequate current approved specs and tickets. Identify externally meaningful capabilities and necessary technical contracts, owned state/interfaces and prerequisites under existing planning authority. Consequential unresolved architecture or research choices stay provisional and hold dependent commitment; arrange the needed evidence/owner decision rather than guessing a stack.
+
+Where preparation is needed, recommend [/write-spec](../../write-spec/SKILL.md) for behavior, boundaries and acceptance checks, then [/plan-tickets](../../plan-tickets/SKILL.md) for accountable, verifiable work and genuine blocking edges. These explicit-only workflows require actual owner invocation/commission. Follow their existing seam and breakdown approval gates; do not run their bodies automatically or recreate them here as a workaround.
+
+Reconcile every in-scope requirement and shared/integrated, failure/recovery, security and compatibility criterion to specifications, tasks and checks with bidirectional references. Show what must come first, what can run independently and what remains blocked; runtime interaction is not automatically a build dependency. Unallocated required work holds affected build readiness. Preserve the original masters: a concise spec/ticket translates decisions into work, not into replacement history.
+
+Present the proposed build plan in plain language and obtain its required approval. Prepared documents, accepted requirements, logical readiness, publication and execution permission remain distinct. Only build-ready work under actual build authority proceeds to [/implement](../../implement/SKILL.md) and its existing whole-build/test/nonauthor-review route. Ask only for genuinely missing authority; reuse already-given permission.
+
+Checkpoint baseline/spec/ticket revisions, finding dispositions, evidence, acceptance and next action. Material changes revalidate affected decisions/contracts/work/checks without erasing history or restarting unrelated sections. A small project may use one adequate document and task. This is shared Codex/Claude instruction guidance, not installed enforcement or proof of automatic discovery, adoption or professional correctness.

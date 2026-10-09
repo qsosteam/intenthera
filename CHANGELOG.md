@@ -1,5 +1,12 @@
 # Changelog
 
+## Whole-plan handover — 9 October 2026 — under testing
+
+- Extend the existing planning route from completed sections to whole-plan reconciliation, affected gap resolution and a faithful owner-approved handover.
+- Preserve original wording and privacy, including complete combined masters where required; explain the outcome in chat rather than relying on document links.
+- Reuse current specifications/tasks or recommend explicitly commissioned /write-spec and /plan-tickets, with shared requirement coverage, real dependencies and separate build authority.
+- Keep the 0.3.0-dev development version, existing invocation policies and historical cloud-test candidate unchanged. Source publication does not install, migrate or qualify an existing project.
+
 ## Candidate 0.3.0-dev — 6 October 2026 — under testing
 
 - Portable configuration manifest and startup check, separate from private same-folder installation evidence.
