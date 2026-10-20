@@ -2,5 +2,13 @@
   "name": "intenthera",
   "version": "0.3.0-dev",
   "description": "Turn intent into considered plans and carefully checked work.",
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Intenthera",
+    "shortDescription": "Plan clearly. Build what was agreed. Check the result.",
+    "developerName": "qsosteam",
+    "brandColor": "#216C61",
+    "composerIcon": "./runtime/branding/intenthera-icon.png",
+    "logo": "./runtime/branding/intenthera-icon.png"
+  }
 }

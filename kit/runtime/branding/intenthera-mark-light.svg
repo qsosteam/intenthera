@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Intenthera — light mark</title>
+  <desc id="desc">The 07A cleaner-corner mark in ivory and light teal for dark backgrounds.</desc>
+  <g transform="translate(31 24)">
+    <path fill="#FAF8F2" d="M0 0H350C405 0 450 45 450 100V387H405C381 387 362 368 362 344V166C362 123 327 88 284 88H44C20 88 0 68 0 44Z"/>
+    <path fill="#71C9B9" d="M0 113H273C311 113 341 143 341 181V267C318 230 285 202 239 202H44C20 202 0 182 0 158Z"/>
+    <path fill="#71C9B9" d="M224 228H239C288 228 329 269 329 318V463H285C251 463 224 436 224 402Z"/>
+  </g>
+</svg>

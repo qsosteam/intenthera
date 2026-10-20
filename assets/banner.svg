@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="310" viewBox="0 0 1000 310" role="img" aria-labelledby="title desc"><title id="title">Intenthera</title><desc id="desc">Intenthera wordmark. A connected way of working. Documentation development preview, 2026.</desc><rect width="1000" height="310" rx="20" fill="#FAF8F2"/><path d="M48 36H86V52" fill="none" stroke="#216C61" stroke-width="3"/><circle cx="48" cy="36" r="5" fill="#956B25"/><text x="112" y="58" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#216C61">INTENT → OUTCOME</text><text x="48" y="157" font-family="Georgia, 'Times New Roman', serif" font-size="100" font-weight="400" fill="#182D39">Intenthera</text><text x="50" y="218" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#182D39">A connected way of working.</text><text x="50" y="268" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#216C61">DOCUMENTATION DEVELOPMENT PREVIEW / 2026</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" role="img" aria-labelledby="title desc">
+  <title id="title">Intenthera</title>
+  <desc id="desc">Intenthera's 07A cleaner-corner logo. From intent to outcome, without losing the thread. Development release.</desc>
+  <rect width="1000" height="260" rx="20" fill="#FAF8F2"/>
+  <g transform="translate(52 40) scale(.36)">
+    <path fill="#182D39" d="M0 0H350C405 0 450 45 450 100V387H405C381 387 362 368 362 344V166C362 123 327 88 284 88H44C20 88 0 68 0 44Z"/>
+    <path fill="#216C61" d="M0 113H273C311 113 341 143 341 181V267C318 230 285 202 239 202H44C20 202 0 182 0 158Z"/>
+    <path fill="#216C61" d="M224 228H239C288 228 329 269 329 318V463H285C251 463 224 436 224 402Z"/>
+  </g>
+  <text x="254" y="137" fill="#182D39" font-family="Arial, Helvetica, sans-serif" font-size="100" font-weight="600" letter-spacing="-3">intenthera</text>
+  <text x="258" y="180" fill="#216C61" font-family="Arial, Helvetica, sans-serif" font-size="23">From intent to outcome, without losing the thread.</text>
+  <text x="258" y="220" fill="#182D39" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="2">DEVELOPMENT RELEASE</text>
+</svg>

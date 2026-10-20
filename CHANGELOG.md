@@ -1,5 +1,12 @@
 # Changelog
 
+## 07A branding — 20 October 2026 — under testing
+
+- Adopt the owner-selected cleaner-corner logo, with editable light/dark artwork, GitHub banner and packaged PNG icons.
+- Set native Codex logo/composer-icon references and Claude's directory-listing icon field. Actual display depends on the host and needs checking after a separately approved plugin update.
+- Keep the setup engine, workflow bodies and 0.3.0-dev version unchanged. Artwork remains inside the full content fingerprint; existing project upgrades still require reviewed migration.
+- Publish source only: installed plugins and receiving-project settings remain unchanged.
+
 ## Whole-plan handover — 9 October 2026 — under testing
 
 - Extend the existing planning route from completed sections to whole-plan reconciliation, affected gap resolution and a faithful owner-approved handover.
